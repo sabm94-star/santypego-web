@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Santiago Barboza · Portfolio</title>
 <meta name="description" content="Santiago Barboza (santypego). Design Lead and illustrator based in Barcelona. Illustration, lettering, branding, flyers and social media.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Santiago Barboza · Portfolio">
+<meta property="og:description" content="Design Lead and illustrator based in Barcelona. Illustration, lettering, branding, flyers and social media.">
+<meta property="og:url" content="https://santypego.com/">
+<meta property="og:image" content="https://santypego.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://santypego.com/og.png">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,8 +82,9 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wra
 @keyframes smile{0%{opacity:0;transform:scaleY(.1)}10%{opacity:1;transform:scaleY(.1)}62%{transform:scaleY(.1);animation-timing-function:cubic-bezier(.34,1.6,.64,1)}100%{opacity:1;transform:scaleY(1)}}
 @keyframes nbreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.012)}}
 @keyframes rise{from{clip-path:inset(100% 0 0 0);translate:0 60px;scale:.96}to{clip-path:inset(0 0 0 0);translate:0 0;scale:1}}
-.badge{position:fixed;left:0;top:0;z-index:30;width:clamp(86px,9vw,130px);aspect-ratio:1;cursor:grab;touch-action:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.28));will-change:transform;user-select:none}
+.badge{opacity:0;transition:opacity .9s ease,visibility 0s .9s;visibility:hidden;position:fixed;left:0;top:0;z-index:30;width:clamp(86px,9vw,130px);aspect-ratio:1;cursor:grab;touch-action:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.28));will-change:transform;user-select:none}
 .badge svg{width:100%;height:100%;display:block}
+.badge.on{opacity:1;visibility:visible;transition:opacity .9s ease}
 .badge .ring{transform-box:view-box;transform-origin:85.04px 85.04px;animation:ring 34s linear infinite}
 @keyframes ring{to{transform:rotate(360deg)}}
 .pf{color:var(--or);font-size:clamp(64px,10.6vw,160px);display:flex;margin-top:.04em}
@@ -327,7 +337,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <nav>
  <div class="wrap">
   <a class="mark" href="#top" aria-label="Santypego, back to top"><img src="img/tag-dark.png" alt="" width="194" height="200"></a>
-  <div class="links"><a href="#about">About</a><a href="#illustration">Illustration</a><a href="#work">Work</a><a href="#murals">Murals</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#about">About</a><a href="#illustration">Illustration</a><a href="#work">Work</a><a href="#murals">Beyond</a><a href="#contact">Contact</a></div>
   <button class="btn dl-go" type="button">Download PDF</button>
  </div>
 </nav>
@@ -366,7 +376,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <div class="nleft">
   <h2 class="stitle tilt nut-t" aria-label="My work in a nutshell"><svg viewBox="40.6 92.9 1197.2 434.8" aria-hidden="true" fill="currentColor"><path d="M210.65,95.58c-.54,25.99-.8,55.7-.8,99.19s0,71.07.8,99.71h-59.67c.79-18.3,1.32-30.23,1.59-49.32,0-11.67.79-25.73,1.59-40.05l-1.59-.26c-2.39,15.91-4.78,31.02-6.37,40.31l-8.75,49.32h-24.93l-9.28-49.32c-1.59-9.02-4.24-24.93-6.63-40.31l-1.33.26c.8,14.06,1.6,27.58,1.86,40.58,0,18.83.8,31.29,1.33,48.79h-52.51c.53-28.64.79-57.54.79-99.71s-.26-73.2-.79-99.19h79.03c1.32,16.18,1.85,30.24,3.18,46.94.53,10.08,1.59,25.46,2.65,38.99h1.59c1.33-13.53,2.12-28.91,2.65-38.99,1.33-16.44,2.13-30.76,3.19-46.94H210.65Z"/><path d="M337.14,95.58c-4.24,23.61-18.03,109.27-22.54,134.46.26,32.09.79,56.75,1.06,64.71-11.67-.53-28.91-.8-42.17-.8s-30.76.27-42.16.8c.26-8.22.79-33.68.79-66.57-4.77-27.84-18.56-109.26-22.81-132.6h62.59c-.26,9.55.27,38.72,1.59,68.96.8,10.87,1.86,25.72,2.65,37.39h2.13c.79-11.93,1.85-26.79,2.65-37.39,2.12-30.24,2.65-59.41,2.65-68.96H337.14Z"/><path d="M563.61,95.58c-5.83,50.66-16.44,176.63-18.03,198.9-8.22,0-20.69-.53-34.74-.53-20.16,0-31.83.27-36.6.53-.8-9.54-1.33-32.62-2.65-58.87-.8-17.77-1.33-39.51-1.86-59.14h-1.06c-.8,19.63-1.59,41.64-2.92,59.4-1.59,26.26-2.65,49.86-3.45,58.61-7.42.27-20.15-.53-34.74-.53-18.29,0-28.9.27-33.68.53-1.85-25.46-12.46-148.24-18.56-198.9h62.32c0,13,0,55.43,1.86,88.05.26,10.61,1.06,25.46,1.85,38.19h1.07c.53-13,1.06-27.32,1.59-38.45,2.65-32.89,5.3-74.26,5.3-87.78,7.69,0,21.75.53,29.97.53s22.8-.53,30.49-.54c-.26,11.41.27,54.9,1.86,88.05.53,10.61,1.06,25.46,1.59,38.19h1.33c.53-13,1.32-27.32,2.12-38.45,2.12-32.89,3.98-73.73,3.98-87.79H563.61Z"/><path d="M629.91,297.14c-51.98,0-69.22-24.67-69.22-107.68s21.22-96.53,69.48-96.53,70.28,16.98,70.28,96.53S682.42,297.14,629.91,297.14ZM636.54,188.4c0-37.12-1.33-40.84-6.37-40.84s-6.36,3.72-6.36,40.84c0,41.64,1.32,45.88,6.36,45.88S636.54,230.04,636.54,188.4Z"/><path d="M805.2,214.39c21.48,3.19,30.49,11.67,32.61,37.4,1.06,12.2,2.13,32.35,3.19,42.69h-52.25c-7.95,0-10.34-3.18-10.61-12.46-1.06-45.35-2.38-50.92-10.07-50.92h-1.59c.26,25.19,1.32,47.21,2.65,63.38h-62.85c.53-28.64.79-57.01.79-99.45s0-70.8-.79-99.45h78.23c36.86,0,54.63,10.35,54.63,57.55,0,42.43-9.01,55.96-33.94,59.67V214.39ZM765.68,143.59c0,15.64,0,31.55.27,46.94h3.71c7.16,0,9.02-4.51,9.02-24.4s-2.39-22.81-8.76-22.81L765.68,143.59Z"/><path d="M948.66,199.81c25.46,1.59,30.5,14.58,31.82,32.35,2.13,28.38,3.19,51.72,5.04,62.32h-56.22c-6.36,0-9.01-2.12-9.28-8.75-1.06-25.99-2.65-53.57-7.69-68.15h-2.92c0,28.64.27,54.36.53,76.9h-64.18c.53-28.64.8-57.01.8-99.45s-.27-71.07-.8-99.45h64.18c-.53,24.14-.53,54.11-.53,84.34h1.86c2.12-8.49,4.51-17.5,5.57-24.67,3.97-31.55,5.57-48.26,6.36-59.67h62.85c-8.48,35.54-6.89,101.31-37.39,102.9V199.81Z"/><path d="M1028.47,294.48c.54-28.37.54-57.28.54-99.45s0-71.07-.54-99.45h65.77c-.26,28.38-.53,57.02-.53,99.19s.27,71.34.53,99.71H1028.47Z"/><path d="M1237.71,95.58c-.26,10.35-.79,57.02-.79,99.19,0,44.55,0,74.78.79,99.71h-62.85c-3.45-14.05-6.1-25.99-9.28-38.45-3.71-14.59-6.63-30.76-9.28-46.68l-1.06.27c1.06,18.3,1.59,34.74,1.85,50.12.27,17.24.27,29.7.8,34.74h-54.9c.27-27.31.27-57.01.27-99.45s.26-71.07-.27-99.45h67.1c1.32,10.61,6.1,32.36,9.54,53.31,2.39,10.87,4.78,24.4,6.63,38.45h1.06c-.79-15.38-1.59-29.7-1.85-39.51,0-19.1-.53-36.6-1.33-52.25H1237.71Z"/><path d="M115.7,524.71c.27-7.16.53-18.83.53-33.41h-12.99c0,14.05.27,25.72.53,33.41h-62.06c6.37-50.65,16.71-174.23,17.77-198.9h105.29c2.12,25.46,12.99,148.25,19.62,198.9H115.7ZM110.4,441.71h5.3c-.53-18.83-1.32-38.19-2.91-55.96-.8-6.63-1.33-18.83-1.86-28.91h-1.59c-.53,10.08-1.33,22.01-1.86,28.91-1.59,17.77-2.38,37.13-3.18,55.96H110.4Z"/><path d="M361.8,325.81c-.27,10.35-.8,57.02-.8,99.19,0,44.55,0,74.78.8,99.71h-62.85c-3.45-14.05-6.1-25.99-9.28-38.45-3.72-14.59-6.63-30.76-9.29-46.68l-1.06.27c1.06,18.3,1.59,34.74,1.86,50.12.26,17.24.26,29.7.79,34.74h-54.89c.26-27.31.26-57.01.26-99.45s.27-71.07-.26-99.45h67.09c1.33,10.61,6.1,32.36,9.55,53.31,2.39,10.87,4.77,24.4,6.63,38.45h1.06c-.79-15.38-1.59-29.7-1.85-39.51,0-19.1-.54-36.6-1.33-52.25H361.8Z"/><path d="M504.47,325.81c-.53,20.16-.53,40.31-.53,70.02v68.42c0,46.67-13.26,63.38-66.83,63.38s-67.09-16.71-67.09-63.38c0-21.22.26-50.39.26-68.42,0-29.71-.53-49.86-.8-70.02h64.71c-.26,40.58-.79,92.03-.79,125.71,0,6.89,1.59,9.55,5.3,9.55,3.45,0,5.04-2.66,5.04-9.55,0-33.68-.53-85.13-.53-125.71H504.47Z"/><path d="M611.07,325.81c-.26,9.55-.26,24.4-.26,37.93s0,28.64.26,39.25l-16.44-.27c.27,56.22.53,109.53.8,122.26-9.02-.8-24.14-.8-35.01-.8s-25.99,0-35.54.8c.8-12.73,1.06-66.04,1.33-122.26l-16.71.27c.27-10.61.27-26.26.27-39.25s0-28.38-.27-37.93H611.07Z"/><path d="M685.85,393.44c.27-4.77.27-8.75.27-12.2,0-7.42-1.33-11.4-5.57-11.4-3.45,0-5.3,3.18-5.3,9.28,0,12.46,2.12,18.56,19.36,25.46,31.29,11.4,41.37,25.46,41.37,65.24s-15.39,57.81-61,57.81c-48.27,0-59.67-13.79-59.67-49.06,0-7.43.27-15.65.8-24.4,9.01.53,21.74,1.33,33.94,1.33,5.31,0,10.61,0,13.53-.27-.27,5.04-.27,9.28-.27,12.73,0,7.69,1.33,11.67,5.31,11.67,3.71,0,5.03-3.18,5.03-10.34,0-14.06-2.38-18.83-18.29-24.14-34.74-10.6-41.11-27.84-41.11-64.44,0-42.43,17.5-57.81,61-57.81,48.53,0,59.13,14.58,59.13,50.39,0,6.36-.26,13.52-.53,21.48-8.22-.8-21.74-1.33-32.08-1.33H685.85Z"/><path d="M876.52,325.81c-.26,28.65-.53,57.29-.53,99.45s.27,70.55.53,99.45h-62.85c.27-18.83.27-44.02.53-67.09h-10.34c0,23.07.27,48.26.53,67.09h-62.85c.53-28.64.79-57.28.79-99.45s-.26-70.8-.79-99.45h62.85c-.26,18.83-.53,44.29-.53,67.1,1.59.26,3.45.26,5.3.26h5.04c-.26-23.07-.26-48.79-.53-67.36H876.52Z"/><path d="M991.61,325.81c-.26,7.43-.26,19.36-.26,29.71,0,11.4,0,23.86.26,31.56-15.38-.27-31.56-.54-44.55-.54v9.55c14.85,0,30.5-.26,42.96-1.06-.26,12.73-.26,37.92-.26,52.51-11.94-.8-28.11-1.06-42.7-1.06v9.81c13.26,0,30.5-.26,44.55-.53,0,8.75-.26,22.01-.26,34.21s.26,25.46.26,34.74h-106.61c.53-28.9.8-57.01.8-99.45s-.27-70.8-.8-99.45H991.61Z"/><path d="M1066.13,448.6c6.1,0,12.73-.26,19.36-.53-.27,11.4-.27,24.4-.27,37.13s0,27.31.27,39.51h-86.19c.27-15.11.8-57.01.8-99.45s0-80.35-.8-99.45h67.63c-.27,14.06-.8,57.29-.8,98.39V448.6Z"/><path d="M1157.62,448.6c6.1,0,12.73-.26,19.36-.53-.27,11.4-.27,24.4-.27,37.13s0,27.31.27,39.51h-86.19c.26-15.11.79-57.01.79-99.45s0-80.35-.79-99.45h67.62c-.26,14.06-.79,57.29-.79,98.39V448.6Z"/></svg></h2>
   <div>
-   <p>I excel in different areas within creativity and graphic design. But the ones I feel more comfortable with are:</p>
+   <p>I excel in different areas within creativity and graphic design. But the ones I feel most comfortable with are:</p>
    <ul class="skills"><li><a href="#illustration">Illustration<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="#work" data-cat="Flyers">Flyer Design<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="#work" data-cat="Lettering">Lettering<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="#work" data-cat="Social Media">Social Media<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
   </div>
   </div>
@@ -672,8 +682,8 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* illustration wall, rows drift back and forth */
 const ART=['lo-que-cobres','pink-dancer','smoke-break','idk','we-on-a-mission','forget-your-troubles','keep-moving','basics','teikirisi','forest-guy','gloria-eterna','bird'];
 const row=a=>a.map(n=>`<button class="tile" type="button" data-art="${n}" aria-label="View full illustration"><img src="img/art/${n}-crop.webp" alt=""></button>`).join('');
-$('#t1').innerHTML=row(ART.slice(0,6)).repeat(3);
-$('#t2').innerHTML=row(ART.slice(6)).repeat(3);
+$('#t1').innerHTML=row(ART.slice(0,6)).repeat(reduce?1:3);
+$('#t2').innerHTML=row(ART.slice(6)).repeat(reduce?1:3);
 
 /* rows: drag sideways to scrub, then the loop continues from there */
 document.querySelectorAll('.track').forEach(t=>{
@@ -862,13 +872,13 @@ if(!reduce){
 
 /* floating badge: drifts around, gets knocked away when the pointer hits it */
 {
- const b=$('#badge');
+ const b=$('#badge');{const show=()=>{if(scrollY>innerHeight*.4){b.classList.add('on');removeEventListener('scroll',show)}};addEventListener('scroll',show,{passive:true});show();}
  const tp=b.querySelector('#btext'),bp=b.querySelector('#bpath');
  const fit=()=>{try{const ts=tp.querySelector('.st4'),L=bp.getTotalLength();ts.style.fontSize='10.89px';const len=tp.parentNode.getComputedTextLength();if(len>0)ts.style.fontSize=(10.89*L*.965/len).toFixed(2)+'px'}catch(_){}};
  fit();document.fonts&&document.fonts.ready.then(fit);
  let W=innerWidth,H=innerHeight,S=b.offsetWidth;
  let x=W-S-40,y=H*.55,vx=-.3,vy=-.22,rot=0,px=-1e4,py=-1e4;
- const BASE=.35,MAX=4.5;
+ const BASE=.22,MAX=3.2;
  const place=()=>{b.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg)`};
  addEventListener('resize',()=>{W=innerWidth;H=innerHeight;S=b.offsetWidth;x=Math.min(x,W-S);y=Math.min(y,H-S)});
  addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY},{passive:true});
