@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santiago Barboza · Portfolio</title>
+<meta name="description" content="Santiago Barboza (santypego). Design Lead and illustrator based in Barcelona. Illustration, lettering, branding, flyers and social media.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a loud, playful personal site for an illustrator and design lead
+   IDEA the portfolio PDF come alive: sticker-sheet posters, orange panels, cream paper
+   PICTURE his own artwork floating and drifting around a giant outlined name
+   COLOUR cream paper ground, signal orange panels, near-black ink and night bands
+   TYPE Archivo black wide/outline and compressed (Obviously stand-in), Figtree text (Basic Sans stand-in)
+   LAYOUT hero is the lettered title, full width; sections stack on phones */
+:root{color-scheme:light;--cream:#ffecdb;--or:#ff8500;--or2:#ff8500;--ink:#1e1e1e;--night:#1e1e1e;--paper:#fff7ef;--pink:#ff3f6c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding-block:clamp(48px,7vw,110px)}
+.disp{font-family:Archivo,Impact,sans-serif;font-weight:900;font-stretch:62%;font-variation-settings:"wdth" 62;line-height:.86;letter-spacing:-.01em;margin:0;text-transform:uppercase}
+.cond{font-family:Archivo,"Arial Narrow",sans-serif;font-weight:900;font-stretch:62%;font-variation-settings:"wdth" 62;line-height:1;margin:0;letter-spacing:-.01em}
+.outline{color:transparent!important;-webkit-text-stroke:2px var(--sc,var(--ink))}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--cream) 88%,transparent);backdrop-filter:blur(8px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.mark{font-family:Archivo,"Arial Narrow",sans-serif;font-weight:900;font-stretch:62%;font-variation-settings:"wdth" 62;font-size:24px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark img{width:auto;height:52px;display:block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.mark:hover img{transform:rotate(-6deg) scale(1.05)}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:700}
+.links a:hover{color:var(--or2)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--cream);font:700 16px Figtree,sans-serif;cursor:pointer;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-3px) rotate(-2deg);background:var(--or2);border-color:var(--or2)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+
+/* hero */
+.hero{position:relative;padding-block:clamp(28px,5vw,70px) clamp(40px,6vw,90px)}
+.hero .wrap{display:flex;align-items:center;gap:clamp(20px,4vw,64px);min-height:min(calc(100svh - 64px - 150px),820px)}
+.hero .ttlbox{flex:1}
+.vlab{writing-mode:vertical-rl;transform:rotate(180deg);font-size:clamp(18px,1.8vw,26px);font-weight:500;border-right:3px solid var(--or);padding-right:14px;align-self:stretch;display:flex;align-items:center;justify-content:center;margin:0}
+.hero{overflow-x:clip}
+.ttl{margin:0;max-width:1100px}
+.ttl{perspective:1100px}
+.ttl img{width:100%;height:auto;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate3d(var(--tx,0px),var(--ty,0px),0);transition:transform .35s cubic-bezier(.2,.8,.3,1);animation:rise 1.1s cubic-bezier(.2,.9,.25,1.15) both}
+.stitle{margin:0;perspective:1100px;position:relative}
+.stitle svg:not(.nport){display:block;width:100%;height:auto;overflow:visible;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate3d(var(--tx,0px),var(--ty,0px),0)}
+.js .stitle svg:not(.nport){clip-path:inset(100% 0 0 0);translate:0 60px;scale:.96}
+.js .stitle.in svg:not(.nport){animation:rise 1.1s cubic-bezier(.2,.9,.25,1.15) both}
+.about .stitle{max-width:640px;color:var(--paper)}
+.nut-t{max-width:760px;color:var(--or)}
+.nleft>div{margin-top:clamp(22px,3vw,36px);max-width:52ch}
+.nright{align-self:end;display:flex;justify-content:center;margin-bottom:calc(-1*clamp(48px,7vw,110px))}
+.nport{display:block;width:100%;max-width:440px;height:auto;overflow:hidden;margin-bottom:-1px;transform-origin:50% 100%;animation:nbreathe 7s ease-in-out infinite}
+.js .nport.build>[data-k]{opacity:0;transform-box:fill-box}
+.js .nport.build>[data-k=body]{transform:translateY(70px);transform-origin:50% 100%}
+.js .nport.build>[data-k=head]{transform:translateY(24px) scale(.7);transform-origin:50% 70%}
+.js .nport.build>[data-k=cap]{transform:translateY(-70px) rotate(-10deg);transform-origin:30% 100%}
+.js .nport.build>[data-k=face]{transform:scale(0);transform-origin:50% 50%}
+.js .nport.build>[data-k=mouth]{transform-box:view-box;transform-origin:591px 676px;transform:scaleY(.1)}
+.js .nport.build.in>[data-k=body]{opacity:1;transform:none;transition:opacity .3s ease var(--d),transform .75s cubic-bezier(.16,1,.3,1) var(--d)}
+.js .nport.build.in>[data-k=head]{opacity:1;transform:none;transition:opacity .25s ease var(--d),transform .7s cubic-bezier(.34,1.56,.64,1) var(--d)}
+.js .nport.build.in>[data-k=cap]{opacity:1;transform:none;transition:opacity .2s ease var(--d),transform .8s cubic-bezier(.34,1.45,.64,1) var(--d)}
+.js .nport.build.in>[data-k=face]{opacity:1;transform:none;transition:opacity .15s ease var(--d),transform .45s cubic-bezier(.34,1.8,.64,1) var(--d)}
+.js .nport.build.in>[data-k=mouth]{animation:smile 1.5s var(--d) both}
+@keyframes smile{0%{opacity:0;transform:scaleY(.1)}10%{opacity:1;transform:scaleY(.1)}62%{transform:scaleY(.1);animation-timing-function:cubic-bezier(.34,1.6,.64,1)}100%{opacity:1;transform:scaleY(1)}}
+@keyframes nbreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.012)}}
+@keyframes rise{from{clip-path:inset(100% 0 0 0);translate:0 60px;scale:.96}to{clip-path:inset(0 0 0 0);translate:0 0;scale:1}}
+.badge{position:fixed;left:0;top:0;z-index:30;width:clamp(86px,9vw,130px);aspect-ratio:1;cursor:grab;touch-action:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.28));will-change:transform;user-select:none}
+.badge svg{width:100%;height:100%;display:block}
+.badge .ring{transform-box:view-box;transform-origin:85.04px 85.04px;animation:ring 34s linear infinite}
+@keyframes ring{to{transform:rotate(360deg)}}
+.pf{color:var(--or);font-size:clamp(64px,10.6vw,160px);display:flex;margin-top:.04em}
+.pf i{font-style:normal;display:inline-block;animation:wave 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*.12s)}
+@keyframes wave{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-.12em) rotate(-4deg)}60%{transform:translateY(.03em) rotate(2deg)}}
+.tag{display:none;align-items:center;gap:14px;margin-top:26px;font-size:20px;font-weight:500}
+.tag b{display:inline-block;width:52px;height:4px;background:var(--or)}
+.cloud{position:relative;aspect-ratio:1/1.02;width:100%}
+.fl{position:absolute;border-radius:18px;overflow:hidden;box-shadow:0 18px 30px -14px rgba(30,30,30,.45);transition:transform .25s ease-out;will-change:transform}
+.fl img{width:100%;height:100%;object-fit:cover}
+.fl>div{width:100%;height:100%;animation:bob var(--d,6s) ease-in-out infinite alternate}
+.fl:nth-child(odd)>div{animation-direction:alternate-reverse}
+@keyframes bob{from{transform:translate(-8px,-10px) rotate(var(--r0,-4deg))}to{transform:translate(10px,12px) rotate(var(--r1,4deg))}}
+.fl:hover{z-index:5}
+.buddy{position:absolute;left:-2%;bottom:-6%;width:24%;z-index:6;animation:peek 3.4s ease-in-out infinite}
+@keyframes peek{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-16px) rotate(6deg)}}
+.vert{position:absolute;right:max(1vw,8px);top:50%;writing-mode:vertical-rl;transform:rotate(180deg) translateY(50%);font-size:16px;font-weight:500;letter-spacing:.02em;border-left:3px solid var(--or);padding-left:10px}
+
+/* marquee */
+.marq{background:var(--or);color:var(--cream);overflow:hidden;padding-block:14px;border-block:3px solid var(--ink)}
+.row{display:flex;width:max-content;animation:slide 26s linear infinite}
+.row.rev{animation-direction:reverse;animation-duration:32s}
+.row{color:var(--cream);padding-block:9px;line-height:0}
+.row.rev{color:var(--ink)}
+.rib{height:clamp(30px,4vw,52px);width:auto;flex:none;fill:currentColor;display:block;overflow:visible;margin-right:clamp(8px,.9vw,14px)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* about */
+.about{background:var(--or);color:var(--paper);border-radius:36px;margin:clamp(40px,6vw,80px) max(2vw,10px) 0;position:relative;overflow:hidden}
+.about{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);padding-block:0}
+.apic{position:relative;min-height:100%;background:#111}
+.apic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform 1.2s ease}
+.apic:hover img{transform:scale(1.04)}
+.about .wrap{margin:0;max-width:760px;padding:clamp(48px,6vw,96px) clamp(24px,4vw,64px);align-self:center}
+.about h2{font-size:clamp(84px,12vw,180px);--sc:var(--paper)}
+.about p{max-width:60ch;margin:18px 0 0;font-size:clamp(17px,1.5vw,20px)}
+.about strong{color:#fff}
+.exp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.job{border:2px solid var(--paper);border-radius:18px;padding:14px 16px;transition:transform .25s}
+.job:hover{transform:translateY(-6px) rotate(-1.5deg)}
+.job.now{background:var(--ink);border-color:var(--ink)}
+.job .y{font-weight:700;font-size:18px}
+.job .r{font-family:Archivo,"Arial Narrow",sans-serif;font-weight:900;font-stretch:62%;font-variation-settings:"wdth" 62;font-size:24px;line-height:1.1;margin:4px 0;color:var(--ink)}
+.job.now .r{color:var(--or)}
+.job .w{font-size:14px}
+
+/* nutshell */
+.nut .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.nut h2{text-transform:uppercase;font-size:clamp(46px,8.6vw,136px);color:var(--or);font-family:Archivo,"Arial Narrow",sans-serif;font-weight:900;font-stretch:62%;font-variation-settings:"wdth" 62;line-height:.9;margin:0;position:relative}
+.skills{display:grid;grid-template-columns:repeat(2,max-content);justify-content:start;gap:12px;margin-top:22px;padding:0;list-style:none}
+.skills li{position:relative;overflow:hidden;isolation:isolate;font-family:Archivo,"Arial Narrow",sans-serif;font-weight:900;font-stretch:62%;font-variation-settings:"wdth" 62;font-size:clamp(24px,2.6vw,34px);padding:8px 22px;border:3px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);transition:transform .45s cubic-bezier(.2,.8,.2,1),color .35s ease,box-shadow .45s cubic-bezier(.2,.8,.2,1);cursor:default}
+.skills li::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);transform:scaleX(0);transform-origin:left center;transition:transform .45s cubic-bezier(.65,0,.35,1)}
+.skills li:nth-child(2n){transform:rotate(1.2deg)}
+.skills li:nth-child(3n){transform:rotate(-1.2deg)}
+.skills li:hover,.skills li:focus-within{color:var(--or);transform:translateY(-3px) rotate(0);box-shadow:0 6px 0 var(--ink)}
+.skills li{padding:0!important}
+.skills a{display:flex;align-items:center;gap:0;padding:8px 22px;color:inherit;text-decoration:none;outline:none;transition:gap .4s cubic-bezier(.2,.8,.2,1),padding .4s cubic-bezier(.2,.8,.2,1)}
+.skills .ar{width:0;height:.62em;opacity:0;transform:translateX(-6px);transition:width .4s cubic-bezier(.2,.8,.2,1),opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.skills li:hover a,.skills a:focus-visible{gap:10px;padding-right:18px}
+.skills li:hover .ar,.skills a:focus-visible .ar{width:.62em;opacity:1;transform:none}
+.skills li:active{transform:translateY(0);box-shadow:0 2px 0 var(--ink)}
+.skills li:hover::before,.skills li:focus-within::before{transform:scaleX(1)}
+
+/* illustration */
+.ill{background:var(--night);color:var(--cream);overflow:hidden}
+.ill-head{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:end}
+.ill h2{font-size:clamp(64px,10vw,150px);font-family:Archivo,"Arial Narrow",sans-serif;font-weight:900;font-stretch:62%;font-variation-settings:"wdth" 62;text-transform:uppercase;letter-spacing:-.01em}
+.ill-head p{max-width:52ch;margin:0}
+.fan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,32px);margin:clamp(36px,5vw,64px) auto clamp(40px,6vw,80px);max-width:1040px}
+.post{position:relative;margin:0}
+.post .pimg{aspect-ratio:3/4;border-radius:16px;overflow:hidden;box-shadow:0 22px 36px -22px #000;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.post img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.post:hover .pimg{transform:translateY(-6px);box-shadow:0 30px 44px -24px #000}
+.post:hover img{transform:scale(1.03)}
+.post:focus-visible{outline:none}
+.post:focus-visible .pimg{outline:3px solid var(--or);outline-offset:4px}
+.yr{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:700;font-size:15px;color:var(--cream)}
+.yr::before{content:"";width:22px;height:3px;background:var(--or)}
+.wall{display:grid;gap:16px}
+.track{display:flex;width:max-content;animation:loop 70s linear infinite}
+.track.b{animation-direction:reverse;animation-duration:82s}
+.track:hover{animation-play-state:paused}
+.track{cursor:grab;touch-action:pan-y;user-select:none}
+.track.dragging{cursor:grabbing}
+.track.dragging .tile{transform:none}
+.tile img{-webkit-user-drag:none;pointer-events:none}
+.tile{all:unset;cursor:zoom-in;flex:none;margin-right:16px;width:clamp(170px,21vw,300px);aspect-ratio:1/1;border-radius:18px;overflow:hidden;position:relative;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tile::after{content:"View";position:absolute;left:12px;bottom:12px;background:var(--cream);color:var(--ink);font:700 14px Figtree,sans-serif;padding:4px 12px;border-radius:999px;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.tile:hover{transform:translateY(-4px)}
+.tile:hover img{transform:scale(1.05)}
+.tile:hover::after,.tile:focus-visible::after{opacity:1;transform:none}
+.tile:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.post{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:50;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:rgba(18,18,18,.94);color:var(--cream);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+.lb.on{opacity:1;visibility:visible;transition:opacity .3s ease}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:14px max(3vw,14px)}
+.lb-count{font-weight:700;font-variant-numeric:tabular-nums}
+.lb-stage{display:flex;align-items:center;justify-content:center;padding:0 max(3vw,14px);min-height:0;touch-action:pan-y}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;box-shadow:0 30px 60px -20px #000;transform:scale(.97);opacity:0;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.lb.on .lb-stage img.ready{transform:none;opacity:1}
+.lb-bot{display:flex;justify-content:center;gap:14px;padding:16px}
+.lb button{width:52px;height:52px;border-radius:50%;border:2px solid var(--or);background:transparent;color:var(--or);font:700 22px Figtree,sans-serif;cursor:pointer;transition:background .25s,color .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.lb button:hover{background:var(--or);color:var(--ink);transform:translateY(-2px)}
+.lb button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+@keyframes loop{from{transform:translateX(0)}to{transform:translateX(calc(-100% / 3))}}
+.ill .more{margin-top:34px;display:flex;justify-content:center}
+.ill .btn{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.ill .btn:hover{background:var(--or);border-color:var(--or);color:var(--ink)}
+
+/* work */
+.work-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.work h2{font-size:clamp(50px,7.4vw,118px);font-family:Archivo,"Arial Narrow",sans-serif;font-weight:900;font-stretch:62%;font-variation-settings:"wdth" 62;text-transform:uppercase;letter-spacing:-.01em;line-height:.95}
+.work h2 em{font-style:normal;color:var(--or)}
+.work-t{max-width:560px;color:var(--ink)}
+.work-t .o{fill:var(--or)}
+.wh-copy{margin-top:clamp(20px,2.4vw,32px);max-width:44ch;border-left:3px solid var(--or);padding-left:18px}
+.wh-copy p{margin:0 0 10px}
+.wh-copy .lead{font-size:clamp(19px,1.7vw,22px);font-weight:500;line-height:1.35}
+.wh-copy .orig{display:inline-block;margin:6px 0 0;padding:4px 14px;border:2px solid var(--ink);border-radius:999px;font-weight:700;font-size:14px}
+.octo{display:block;width:100%;height:auto;transform-origin:55% 95%;animation:octo 9s ease-in-out infinite}
+@keyframes octo{0%,100%{transform:translateY(0) rotate(0) skewX(0)}30%{transform:translateY(-4px) rotate(-.5deg) skewX(.4deg)}65%{transform:translateY(-2px) rotate(.4deg) skewX(-.4deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 18px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;font:700 15px Figtree,sans-serif;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.chip:hover{transform:rotate(-3deg)}
+.vbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;margin:34px 0 18px}
+.vbar .chips{margin:0}
+.vbar .ctrl{margin:0}
+.winbox{position:relative}
+.win{aspect-ratio:1600/898;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;border-radius:28px;background:#222;box-shadow:0 30px 50px -28px rgba(0,0,0,.55);outline-offset:4px}
+.win::-webkit-scrollbar{display:none}
+.win img{display:block;width:100%;aspect-ratio:1600/898;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always;user-select:none}
+.rail{position:absolute;top:24px;bottom:24px;right:-14px;width:4px;border-radius:4px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.rail b{position:absolute;left:0;right:0;top:0;border-radius:4px;background:var(--or);transition:top .25s ease-out,height .25s}
+.vtag{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;min-height:40px;font-family:Archivo,"Arial Narrow",sans-serif;font-weight:900;font-stretch:62%;font-variation-settings:"wdth" 62;text-transform:uppercase;font-size:clamp(22px,2.2vw,30px);transition:opacity .25s,transform .25s}
+.vtag.swap{opacity:0;transform:translateY(6px)}
+.vtag a{font:700 15px Figtree,sans-serif;text-transform:none;background:var(--or);color:var(--ink);text-decoration:none;padding:9px 16px;border-radius:999px;white-space:nowrap}
+.vtag a:hover{background:var(--ink);color:var(--cream)}
+.vtag .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctrl{display:flex;align-items:center;gap:14px;margin-top:22px}
+.ctrl button{width:52px;height:52px;border-radius:50%;border:2px solid var(--or);background:var(--paper);color:var(--or);font-size:22px;font-weight:700;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .25s,color .25s}
+.ctrl button:hover{transform:translateY(-2px);background:var(--or);color:var(--paper)}
+.count{font-weight:700;font-variant-numeric:tabular-nums}
+.credit{font-size:14px;margin:18px 0 0;opacity:.8}
+
+/* murals video gallery */
+.murals{position:relative;isolation:isolate;overflow:clip;background:var(--night);color:var(--cream)}
+.murals::before{content:"";position:absolute;z-index:-1;right:-9%;top:-14%;width:clamp(380px,46vw,720px);aspect-ratio:571/589;background:url(img/tag.png) center/contain no-repeat;opacity:.24;transform:rotate(8deg);pointer-events:none}
+.murals h2{font-size:clamp(64px,10vw,150px);margin:0}
+.murals .sub{margin:12px 0 0;font-size:clamp(17px,1.5vw,20px);font-weight:500}
+.murals .ig{color:var(--or);font-weight:700;text-decoration:none;border-bottom:2px solid var(--or);transition:color .2s,border-color .2s}
+.murals .ig:hover{color:var(--cream);border-color:var(--cream)}
+.vids{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:clamp(28px,4vw,48px)}
+.vid{position:relative;aspect-ratio:320/568;border-radius:20px;overflow:hidden;background:#111;cursor:zoom-in;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.vid video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+@media (hover:hover){.vid video{filter:grayscale(1) brightness(.92);transition:filter .6s ease}.vid:hover video,.vid:focus-within video,.vid:has(.snd[aria-pressed=true]) video{filter:none}}
+.vid:hover{transform:translateY(-4px);box-shadow:0 18px 30px -16px #000}
+.vid:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.snd{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(30,30,30,.75);backdrop-filter:blur(6px);cursor:pointer;display:grid;place-items:center;transition:background .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.snd:hover{transform:scale(1.08)}
+.snd:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.snd svg{width:20px;height:20px;fill:currentColor;color:var(--cream)}
+.snd .on{display:none}
+.snd[aria-pressed=true] .on{display:block}
+.snd[aria-pressed=true] .off{display:none}
+.snd[aria-pressed=true]{background:var(--or)}
+.snd[aria-pressed=true] svg{color:var(--ink)}
+.lb-stage video{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 30px 60px -20px #000;background:#000}
+.lb .snd{position:static;width:52px;height:52px;border:2px solid var(--or);background:transparent}
+.lb .snd svg{color:var(--or)}
+.lb .snd[aria-pressed=true]{background:var(--or)}
+.lb .snd[aria-pressed=true] svg{color:var(--ink)}
+
+/* contact */
+.contact{position:relative;isolation:isolate;overflow:clip;background:var(--or);color:var(--paper);border-radius:36px 36px 0 0;margin:0 max(2vw,10px)}
+.contact::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/stickers.webp) center top/cover no-repeat;opacity:.1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 0%,#000 30%,transparent 85%);mask-image:linear-gradient(#000 0%,#000 30%,transparent 85%)}
+.dlrow{display:flex;flex-wrap:wrap;gap:10px}
+.dl .btn.alt2{background:transparent;color:var(--cream);border-color:var(--cream)}
+.dl .btn.alt2:hover{background:var(--cream);color:var(--ink)}
+.lwt{margin:0;width:100%;color:var(--paper)}
+.lwt-svg{display:block;width:100%;height:auto;overflow:visible}
+.lwt-svg .lp{transform-box:fill-box;transform-origin:50% 100%;transition:transform .25s cubic-bezier(.3,1.8,.5,1),fill .2s}
+.lwt-svg .lp:hover{transform:translateY(-14%) rotate(-8deg);fill:var(--ink)}
+.lwt-svg .lsmile{transform-box:fill-box;transform-origin:50% 50%;animation:spin 4s ease-in-out infinite}
+.ill-t{max-width:900px;color:var(--cream)}
+.bts-t{max-width:720px;color:var(--cream)}
+@keyframes spin{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(18deg) scale(1.1)}90%{transform:rotate(-8deg)}}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);margin-top:40px;align-items:start}
+.contact .q{font-size:clamp(22px,2.4vw,30px);margin:0 0 18px;font-weight:500}
+.ways{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.ways a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border:2px solid var(--paper);border-radius:18px;text-decoration:none;font-weight:700;font-size:18px;transition:transform .2s,background .2s}
+.ways a:hover{background:var(--ink);border-color:var(--ink);transform:translateX(8px)}
+.ways small{font-weight:500;opacity:.85;overflow-wrap:anywhere;text-align:right}
+.dl{background:var(--ink);color:var(--cream);border-radius:28px;padding:clamp(22px,3vw,34px);position:relative;overflow:hidden}
+.dl h3{text-transform:uppercase;font-family:Archivo,"Arial Narrow",sans-serif;font-weight:900;font-stretch:62%;font-variation-settings:"wdth" 62;font-size:clamp(32px,3.4vw,46px);margin:0;line-height:1.05}
+.dl p{margin:8px 0 20px;opacity:.85}
+.dl .btn{background:var(--or);border-color:var(--or);color:var(--ink);font-size:18px;min-height:56px;padding:0 28px}
+.dl .btn:hover{background:var(--cream);border-color:var(--cream)}
+.dl .btn[disabled]{opacity:.7;cursor:progress;transform:none}
+.bar{height:8px;border-radius:9px;background:#3a3a3a;margin-top:18px;overflow:hidden;display:none}
+.bar b{display:block;height:100%;width:0;background:var(--or);transition:width .15s}
+.dl .st{font-size:15px;margin:10px 0 0;min-height:1.4em}
+.dl .alt{font-size:15px;margin-top:6px;display:none}
+.dl .alt a{color:var(--or)}
+.dl .doc{position:absolute;right:-30px;top:-26px;width:150px;rotate:14deg;border-radius:10px;opacity:.95;animation:bob 4s ease-in-out infinite alternate;pointer-events:none}
+footer{background:var(--or);color:var(--ink);margin:0 max(2vw,10px);padding:0 0 30px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:500;font-size:15px;border-top:2px solid color-mix(in srgb,var(--ink) 30%,transparent);padding-top:18px}
+
+@media (max-width:900px){
+ .hero .wrap,.about .wrap,.nut .wrap,.cgrid,.work-head,.ill-head{grid-template-columns:minmax(0,1fr)}
+ .vert{display:none}
+ .about{grid-template-columns:minmax(0,1fr)}
+ .apic{min-height:clamp(420px,110vw,620px)}
+ .octo{max-width:560px;margin:0 auto}
+ .dl .doc{width:110px}
+}
+@media (max-width:600px){
+ .links{display:none}
+ nav .btn{margin-left:auto;padding:0 16px}
+ .exp{grid-template-columns:minmax(0,1fr)}
+ .nport{max-width:260px}
+ .marq{padding-block:10px}
+ .row{padding-block:4px;animation-duration:18s}
+ .rib{height:26px;margin-right:8px}
+ .skills li{font-size:21px}
+ .skills a{padding:7px 14px}
+ .skills li:hover a,.skills a:focus-visible{padding-right:12px;gap:6px}
+ .vids{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px)}
+ .vid{flex:0 0 62%;scroll-snap-align:center}
+ .vlab{display:none}
+ .tag{display:flex}
+ .hero .wrap{min-height:0}
+ .rail{display:none}
+ .outline{-webkit-text-stroke-width:1.5px}
+ .fan{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .yr{font-size:13px}
+ .yr::before{width:12px}
+}
+@media (prefers-reduced-motion:reduce){
+ .js .nport.build>[data-k]{opacity:1;transform:none}
+ .js .stitle svg:not(.nport){clip-path:none;translate:none;scale:none}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ html{scroll-behavior:auto}
+ .track{width:auto;flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<nav>
+ <div class="wrap">
+  <a class="mark" href="#top" aria-label="Santypego, back to top"><img src="img/tag-dark.png" alt="" width="194" height="200"></a>
+  <div class="links"><a href="#about">About</a><a href="#illustration">Illustration</a><a href="#work">Work</a><a href="#murals">Murals</a><a href="#contact">Contact</a></div>
+  <button class="btn dl-go" type="button">Download PDF</button>
+ </div>
+</nav>
+
+<header class="hero" id="top">
+ <div class="wrap">
+  <div class="ttlbox">
+   <h1 class="ttl"><img src="img/title.webp" alt="Santiago Barboza Portfolio" width="1487" height="923"></h1>
+   <p class="tag"><b></b>Graphic Design &amp; Illustration</p>
+  </div>
+  <p class="vlab">Graphic Design &amp; Illustration</p>
+ </div>
+</header>
+
+
+<div class="marq" aria-hidden="true">
+ <div class="row" id="m1"><svg class="rib" viewBox="50 56 4250 218" aria-hidden="true"><path d="M54.32,265.05c.53-28.37.53-57.28.53-99.45s0-71.07-.53-99.45h65.77c-.27,28.38-.53,57.02-.53,99.19s.26,71.34.53,99.71H54.32Z"/><path d="M195.66,188.94c6.1,0,12.73-.26,19.36-.53-.26,11.4-.26,24.4-.26,37.13s0,27.31.26,39.51h-86.19c.27-15.11.8-57.01.8-99.45s0-80.35-.8-99.45h67.63c-.27,14.06-.8,57.29-.8,98.39V188.94Z"/><path d="M287.15,188.94c6.1,0,12.73-.26,19.36-.53-.27,11.4-.27,24.4-.27,37.13s0,27.31.27,39.51h-86.19c.27-15.11.8-57.01.8-99.45s0-80.35-.8-99.45h67.63c-.27,14.06-.8,57.29-.8,98.39V188.94Z"/><path d="M446,66.15c-.53,20.16-.53,40.31-.53,70.02v68.42c0,46.67-13.26,63.38-66.83,63.38s-67.1-16.71-67.1-63.38c0-21.22.27-50.39.27-68.42,0-29.71-.53-49.86-.8-70.02h64.71c-.26,40.58-.8,92.03-.8,125.71,0,6.89,1.6,9.55,5.31,9.55,3.45,0,5.04-2.66,5.04-9.55,0-33.68-.53-85.13-.53-125.71H446Z"/><path d="M522.63,133.78c.27-4.77.27-8.75.27-12.2,0-7.42-1.33-11.4-5.57-11.4-3.45,0-5.3,3.18-5.3,9.28,0,12.46,2.12,18.56,19.36,25.46,31.29,11.4,41.37,25.46,41.37,65.24s-15.39,57.81-61,57.81c-48.27,0-59.67-13.79-59.67-49.06,0-7.43.27-15.65.8-24.4,9.01.53,21.74,1.33,33.94,1.33,5.31,0,10.61,0,13.53-.27-.27,5.04-.27,9.28-.27,12.73,0,7.69,1.33,11.67,5.31,11.67,3.71,0,5.03-3.18,5.03-10.34,0-14.06-2.38-18.83-18.29-24.14-34.74-10.6-41.11-27.84-41.11-64.44,0-42.43,17.5-57.81,61-57.81,48.53,0,59.13,14.58,59.13,50.39,0,6.36-.26,13.52-.53,21.48-8.22-.8-21.74-1.33-32.08-1.33H522.63Z"/><path d="M677.24,66.15c-.27,9.55-.27,24.4-.27,37.93s0,28.64.27,39.25l-16.45-.27c.27,56.22.53,109.53.8,122.26-9.02-.8-24.13-.8-35.01-.8s-25.99,0-35.53.8c.79-12.73,1.06-66.04,1.32-122.26l-16.7.27c.26-10.61.26-26.26.26-39.25s0-28.38-.26-37.93H677.24Z"/><path d="M781.98,184.96c21.48,3.19,30.5,11.67,32.62,37.4,1.06,12.2,2.13,32.35,3.19,42.69h-52.25c-7.95,0-10.34-3.18-10.61-12.46-1.06-45.35-2.38-50.92-10.07-50.92h-1.59c.26,25.19,1.32,47.21,2.65,63.38h-62.85c.53-28.64.79-57.01.79-99.45s0-70.8-.79-99.45h78.23c36.86,0,54.63,10.35,54.63,57.55,0,42.43-9.02,55.96-33.95,59.67V184.96ZM742.47,114.16c0,15.64,0,31.55.27,46.94h3.71c7.16,0,9.01-4.51,9.01-24.4s-2.38-22.81-8.75-22.81L742.47,114.16Z"/><path d="M889.92,265.05c.26-7.16.53-18.83.53-33.41h-13c0,14.05.27,25.72.53,33.41h-62.05c6.36-50.65,16.7-174.23,17.76-198.9h105.29c2.12,25.46,12.99,148.25,19.62,198.9H889.92ZM884.61,182.05h5.31c-.53-18.83-1.33-38.19-2.92-55.96-.8-6.63-1.33-18.83-1.86-28.91h-1.59c-.53,10.08-1.32,22.01-1.86,28.91-1.59,17.77-2.38,37.13-3.18,55.96H884.61Z"/><path d="M1054.87,66.15c-.27,9.55-.27,24.4-.27,37.93s0,28.64.27,39.25l-16.44-.27c.26,56.22.53,109.53.79,122.26-9.02-.8-24.13-.8-35.01-.8s-25.98,0-35.53.8c.79-12.73,1.06-66.04,1.32-122.26l-16.7.27c.26-10.61.26-26.26.26-39.25s0-28.38-.26-37.93H1054.87Z"/><path d="M1060.7,265.05c.53-28.37.53-57.28.53-99.45s0-71.07-.53-99.45h65.77c-.27,28.38-.53,57.02-.53,99.19s.26,71.34.53,99.71H1060.7Z"/><path d="M1201.78,267.7c-51.98,0-69.22-24.66-69.22-107.67s21.22-96.53,69.48-96.53,70.28,16.98,70.28,96.53S1254.29,267.7,1201.78,267.7ZM1208.41,158.97c0-37.12-1.33-40.84-6.37-40.84s-6.36,3.72-6.36,40.84c0,41.64,1.32,45.88,6.36,45.88S1208.41,200.61,1208.41,158.97Z"/><path d="M1412.87,66.15c-.27,10.35-.8,57.02-.8,99.19,0,44.55,0,74.78.8,99.71h-62.85c-3.45-14.05-6.1-25.99-9.29-38.45-3.71-14.59-6.63-30.76-9.28-46.68l-1.06.27c1.06,18.3,1.59,34.74,1.86,50.12.26,17.24.26,29.7.79,34.74h-54.89c.26-27.31.26-57.01.26-99.45s.27-71.07-.26-99.45h67.09c1.33,10.61,6.1,32.36,9.55,53.31,2.39,10.87,4.77,24.4,6.63,38.45h1.06c-.8-15.38-1.59-29.7-1.86-39.51,0-19.1-.53-36.6-1.32-52.25H1412.87Z"/><path d="M1529.55,265.05c.26-7.16.53-18.83.53-33.41h-13c0,14.05.27,25.72.53,33.41h-62.05c6.36-50.65,16.7-174.23,17.76-198.9h105.29c2.12,25.46,12.99,148.25,19.62,198.9H1529.55ZM1524.24,182.05h5.31c-.53-18.83-1.33-38.19-2.92-55.96-.8-6.63-1.33-18.83-1.86-28.91h-1.59c-.53,10.08-1.32,22.01-1.85,28.91-1.6,17.77-2.39,37.13-3.19,55.96H1524.24Z"/><path d="M1737.19,66.15c-.26,10.35-.79,57.02-.79,99.19,0,44.55,0,74.78.79,99.71h-62.85c-3.45-14.05-6.1-25.99-9.28-38.45-3.72-14.59-6.63-30.76-9.28-46.68l-1.07.27c1.07,18.3,1.6,34.74,1.86,50.12.27,17.24.27,29.7.8,34.74h-54.9c.27-27.31.27-57.01.27-99.45s.26-71.07-.27-99.45h67.1c1.32,10.61,6.1,32.36,9.54,53.31,2.39,10.87,4.78,24.4,6.63,38.45h1.06c-.79-15.38-1.59-29.7-1.85-39.51,0-19.1-.53-36.6-1.33-52.25H1737.19Z"/><path d="M1819.93,66.15c42.43,0,62.05,11.67,62.05,89.11,0,94.41-16.44,109.79-63.11,109.79h-73.2c.27-28.37.53-57.01.53-99.18s-.26-71.6-.53-99.72H1819.93ZM1811.18,204.85c6.1,0,8.48-3.71,8.48-43.22s-2.65-44.03-8.48-44.03h-3.19c-.53,14.85-.53,30.5-.53,47.21s0,29.17.27,40.04H1811.18Z"/><path d="M1993.36,267.7c-50.92,0-69.75-18.82-69.75-105.01s19.36-99.19,70.54-99.19,66.3,12.73,66.3,61.26c0,5.57-.26,11.41-.53,17.51-9.28-.27-20.15-.27-32.35-.27-11.4,0-21.75,0-29.7.27.26-4.78.26-9.55.26-13,0-12.46-.79-16.18-4.77-16.18-6.1,0-7.43,9.55-7.43,50.39s1.86,48.53,9.28,48.53c4.78,0,7.16-3.18,7.96-14.85-2.92,0-5.83,0-8.49.27.27-5.57.27-19.89.27-26.26,0-7.42,0-14.85-.27-19.89,10.35.53,21.22.53,29.18.53,9.81,0,23.07,0,36.33-.53C2062.31,243.04,2053.03,267.7,1993.36,267.7Z"/><path d="M2133.64,267.7c-51.98,0-69.22-24.66-69.22-107.67s21.22-96.53,69.49-96.53,70.27,16.98,70.27,96.53S2186.15,267.7,2133.64,267.7ZM2140.27,158.97c0-37.12-1.32-40.84-6.36-40.84s-6.37,3.72-6.37,40.84c0,41.64,1.33,45.88,6.37,45.88S2140.27,200.61,2140.27,158.97Z"/><path d="M2276.58,267.7c-51.98,0-69.22-24.66-69.22-107.67s21.22-96.53,69.48-96.53,70.28,16.98,70.28,96.53S2329.09,267.7,2276.58,267.7ZM2283.21,158.97c0-37.12-1.33-40.84-6.37-40.84s-6.36,3.72-6.36,40.84c0,41.64,1.32,45.88,6.36,45.88S2283.21,200.61,2283.21,158.97Z"/><path d="M2427.2,66.15c42.43,0,62.06,11.67,62.06,89.11,0,94.41-16.44,109.79-63.12,109.79h-73.19c.26-28.37.53-57.01.53-99.18s-.27-71.6-.53-99.72H2427.2ZM2418.45,204.85c6.1,0,8.49-3.71,8.49-43.22s-2.66-44.03-8.49-44.03h-3.18c-.53,14.85-.53,30.5-.53,47.21s0,29.17.26,40.04H2418.45Z"/><path d="M2602.49,133.78c.26-4.77.26-8.75.26-12.2,0-7.42-1.32-11.4-5.57-11.4-3.44,0-5.3,3.18-5.3,9.28,0,12.46,2.12,18.56,19.36,25.46,31.29,11.4,41.37,25.46,41.37,65.24s-15.38,57.81-60.99,57.81c-48.27,0-59.67-13.79-59.67-49.06,0-7.43.26-15.65.79-24.4,9.02.53,21.75,1.33,33.95,1.33,5.3,0,10.6,0,13.52-.27-.26,5.04-.26,9.28-.26,12.73,0,7.69,1.32,11.67,5.3,11.67,3.71,0,5.04-3.18,5.04-10.34,0-14.06-2.39-18.83-18.3-24.14-34.74-10.6-41.11-27.84-41.11-64.44,0-42.43,17.51-57.81,61-57.81,48.53,0,59.14,14.58,59.14,50.39,0,6.36-.27,13.52-.53,21.48-8.22-.8-21.75-1.33-32.09-1.33H2602.49Z"/><path d="M2793.16,66.15c-.27,28.65-.53,57.29-.53,99.45s.26,70.55.53,99.45h-62.85c.26-18.83.26-44.02.53-67.09h-10.34c0,23.07.26,48.26.53,67.09h-62.86c.53-28.64.8-57.28.8-99.45s-.27-70.8-.8-99.45h62.86c-.27,18.83-.53,44.29-.53,67.1,1.59.26,3.44.26,5.3.26h5.04c-.27-23.07-.27-48.79-.53-67.36H2793.16Z"/><path d="M2801.64,265.05c.53-28.37.53-57.28.53-99.45s0-71.07-.53-99.45h65.77c-.27,28.38-.53,57.02-.53,99.19s.26,71.34.53,99.71H2801.64Z"/><path d="M2975.07,66.15c-.26,9.55-.26,24.4-.26,37.93s0,28.64.26,39.25l-16.44-.27c.27,56.22.53,109.53.8,122.26-9.02-.8-24.14-.8-35.01-.8s-25.99,0-35.54.8c.8-12.73,1.06-66.04,1.33-122.26l-16.71.27c.27-10.61.27-26.26.27-39.25s0-28.38-.27-37.93H2975.07Z"/><path d="M3088.3,133.78c.27-4.77.27-8.75.27-12.2,0-7.42-1.33-11.4-5.57-11.4-3.45,0-5.3,3.18-5.3,9.28,0,12.46,2.12,18.56,19.35,25.46,31.3,11.4,41.38,25.46,41.38,65.24s-15.39,57.81-61,57.81c-48.27,0-59.67-13.79-59.67-49.06,0-7.43.27-15.65.8-24.4,9.01.53,21.74,1.33,33.94,1.33,5.31,0,10.61,0,13.53-.27-.27,5.04-.27,9.28-.27,12.73,0,7.69,1.33,11.67,5.31,11.67,3.71,0,5.03-3.18,5.03-10.34,0-14.06-2.38-18.83-18.29-24.14-34.75-10.6-41.11-27.84-41.11-64.44,0-42.43,17.5-57.81,61-57.81,48.53,0,59.13,14.58,59.13,50.39,0,6.36-.26,13.52-.53,21.48-8.22-.8-21.74-1.33-32.09-1.33H3088.3Z"/><path d="M3143.99,265.05c.53-28.37.53-57.28.53-99.45s0-71.07-.53-99.45h65.77c-.27,28.38-.53,57.02-.53,99.19s.26,71.34.53,99.71H3143.99Z"/><path d="M3353.22,66.15c-.26,10.35-.79,57.02-.79,99.19,0,44.55,0,74.78.79,99.71h-62.85c-3.45-14.05-6.1-25.99-9.28-38.45-3.71-14.59-6.63-30.76-9.28-46.68l-1.06.27c1.06,18.3,1.59,34.74,1.85,50.12.27,17.24.27,29.7.8,34.74h-54.9c.27-27.31.27-57.01.27-99.45s.26-71.07-.27-99.45h67.1c1.32,10.61,6.1,32.36,9.55,53.31,2.38,10.87,4.77,24.4,6.63,38.45h1.06c-.8-15.38-1.59-29.7-1.86-39.51,0-19.1-.53-36.6-1.33-52.25H3353.22Z"/><path d="M3432.78,135.9c0-14.05-1.33-18.56-4.78-18.56-3.97,0-5.83,3.45-5.83,43.49s1.59,44.02,6.1,44.02c3.45,0,4.77-6.89,4.77-18.83,0-5.83-.26-12.99-.53-20.15,9.55.26,19.36.26,29.17.26s20.42,0,30.5-.26c.27,8.48.53,16.44.53,30.23,0,57.28-19.36,71.6-67.09,71.6-51.45,0-66.3-22.8-66.3-107.93,0-79.56,18.03-96.27,67.62-96.27s66.04,10.61,66.04,62.32c0,13-.53,21.75-1.06,31.03-10.08-.26-20.42-.26-30.24-.26s-19.62,0-29.17.26C3432.78,148.1,3432.78,141.21,3432.78,135.9Z"/><path d="M3606.21,66.15c-.26,7.43-.26,19.36-.26,29.71,0,11.4,0,23.86.26,31.56-15.38-.27-31.56-.54-44.55-.54v9.55c14.85,0,30.5-.26,42.96-1.06-.27,12.73-.27,37.92-.27,52.51-11.93-.8-28.11-1.06-42.69-1.06v9.81c13.26,0,30.5-.26,44.55-.53,0,8.75-.26,22.01-.26,34.21s.26,25.46.26,34.74h-106.61c.53-28.9.8-57.01.8-99.45s-.27-70.8-.8-99.45H3606.21Z"/><path d="M3653.94,165.6c0-50.12-1.32-66.3-2.12-76.64,15.65-6.89,27.58-14.05,39.25-22.81,7.69,0,12.2.27,17.77.27,6.36,0,13.26,0,17.23-.27-.53,26.26-.79,57.02-.79,99.45s.26,70.81.79,99.45c-16.17-.26-27.05-.26-37.65-.26-9.55,0-19.89,0-34.74.53C3653.94,236.41,3653.94,208.04,3653.94,165.6Z"/><path d="M3797.94,181.52c-4.77,10.07-12.73,15.11-26.79,15.11-29.96,0-38.72-17.5-38.72-56.75,0-59.14,15.65-76.38,62.59-76.38,49.86,0,63.38,24.14,63.38,99.45,0,84.6-10.87,104.75-65.77,104.75-47.2,0-59.13-15.38-59.13-54.89,0-3.18.26-6.37.53-9.55,6.63.53,16.97.53,26.78.53,10.34,0,19.36,0,25.99-.53v4.24c0,7.7,1.86,10.35,5.57,10.35,4.51,0,6.1-4.51,6.1-23.07,0-4.51.26-8.49.79-12.73L3797.94,181.52ZM3799.26,136.17c0-18.57-1.32-23.87-5.83-23.87-4.77,0-6.36,5.3-6.36,23.87,0,16.44,1.59,19.89,6.1,19.89C3797.94,156.06,3799.26,152.08,3799.26,136.17Z"/><path d="M3927.88,181.52c-4.77,10.07-12.73,15.11-26.79,15.11-29.96,0-38.71-17.5-38.71-56.75,0-59.14,15.64-76.38,62.58-76.38,49.86,0,63.38,24.14,63.38,99.45,0,84.6-10.87,104.75-65.76,104.75-47.21,0-59.14-15.38-59.14-54.89,0-3.18.26-6.37.53-9.55,6.63.53,16.97.53,26.78.53,10.34,0,19.36,0,25.99-.53v4.24c0,7.7,1.86,10.35,5.57,10.35,4.51,0,6.1-4.51,6.1-23.07,0-4.51.27-8.49.8-12.73L3927.88,181.52ZM3929.21,136.17c0-18.57-1.33-23.87-5.84-23.87-4.77,0-6.36,5.3-6.36,23.87,0,16.44,1.59,19.89,6.1,19.89C3927.88,156.06,3929.21,152.08,3929.21,136.17Z"/><path d="M4114.57,178.86c2.92,0,5.84,0,8.49-.26-.27,8.48-.27,16.97-.27,25.46,0,11.67,0,20.68.27,29.43h-7.16l1.06,31.56h-72.67c.27-9.54.54-21.21.8-32.35-16.18,0-35.27.26-52.51.79,1.59-29.7,5.57-148.77,5.57-167.34h55.96c-1.06,22.55-3.45,79.83-4.25,112.98h10.88c-.27-33.68-.53-89.9-.8-112.98h56.22c-1.06,28.65-1.59,57.02-1.59,99.19V178.86Z"/><path d="M4294.14,173.69c-37.02,0-67.04,30.02-67.04,67.05,0-37.03-30.02-67.05-67.05-67.05,37.03,0,67.05-30.02,67.05-67.04C4227.1,143.67,4257.12,173.69,4294.14,173.69Z"/></svg></div>
+</div>
+
+<section class="about band" id="about">
+ <div class="apic"><img src="img/portrait-full.webp" alt="Santiago Barboza in a cap, orange hoodie and light trousers, hand on chin"></div>
+ <div class="wrap">
+   <h2 class="stitle tilt" aria-label="About me"><svg viewBox="39.5 73.5 997.5 206.5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="10"><path d="M115.71,276.2c.26-7.16.53-18.83.53-33.42h-13c0,14.06.27,25.73.53,33.42h-62.06c6.37-50.66,16.71-174.24,17.77-198.9h105.29c2.12,25.46,12.99,148.24,19.62,198.9H115.71ZM110.4,193.19h5.31c-.54-18.83-1.33-38.19-2.92-55.96-.8-6.63-1.33-18.83-1.86-28.9h-1.59c-.53,10.07-1.33,22.01-1.86,28.9-1.59,17.77-2.38,37.13-3.18,55.96H110.4Z"/><path d="M290.2,175.69c5.04.26,9.28,1.06,12.47,2.38,14.58,5.57,18.56,22.28,18.56,46.15,0,40.31-9.81,51.98-47.47,51.98h-86.98c.79-28.64.79-57.29.79-99.45s0-70.81-.79-99.45h86.18c29.18,0,47.48,8.75,47.48,49.59,0,29.44-4.25,37.66-17.77,44.02-3.45,1.59-7.69,2.39-12.47,3.19V175.69ZM250.42,159.78c6.1-.27,9.29-5.04,9.29-23.08,0-15.91-3.19-19.09-8.49-19.09-1.33,0-2.92,0-4.51.26-.26,11.67-.26,26.79-.26,41.91H250.42ZM259.71,211.49c0-17.77-2.92-21.75-8.49-21.75h-4.77c0,14.32.26,29.44.53,42.43h3.97C257.05,232.17,259.71,227.93,259.71,211.49Z"/><path d="M393.36,278.85c-51.98,0-69.22-24.66-69.22-107.67s21.22-96.53,69.48-96.53,70.28,16.97,70.28,96.53S445.87,278.85,393.36,278.85ZM399.99,170.12c0-37.13-1.33-40.84-6.37-40.84s-6.36,3.71-6.36,40.84c0,41.63,1.32,45.88,6.36,45.88S399.99,211.75,399.99,170.12Z"/><path d="M603.92,77.3c-.53,20.15-.53,40.31-.53,70.01v68.42c0,46.68-13.26,63.38-66.83,63.38s-67.1-16.7-67.1-63.38c0-21.21.27-50.39.27-68.42,0-29.7-.53-49.86-.8-70.01h64.71c-.26,40.57-.8,92.02-.8,125.7,0,6.9,1.6,9.55,5.31,9.55,3.45,0,5.04-2.65,5.04-9.55,0-33.68-.53-85.13-.53-125.7H603.92Z"/><path d="M710.52,77.3c-.27,9.55-.27,24.4-.27,37.92s0,28.64.27,39.25l-16.44-.26c.26,56.22.53,109.52.79,122.25-9.01-.79-24.13-.79-35-.79s-25.99,0-35.54.79c.8-12.73,1.06-66.03,1.33-122.25l-16.71.26c.26-10.61.26-26.25.26-39.25s0-28.37-.26-37.92H710.52Z"/><path d="M919.49,77.3c-.53,25.99-.8,55.69-.8,99.18s0,71.08.8,99.72h-59.67c.79-18.3,1.32-30.24,1.59-49.33,0-11.67.8-25.72,1.59-40.04l-1.59-.27c-2.39,15.91-4.77,31.03-6.37,40.31l-8.75,49.33h-24.93l-9.28-49.33c-1.59-9.02-4.24-24.93-6.63-40.31l-1.32.27c.79,14.05,1.59,27.58,1.85,40.57,0,18.83.8,31.29,1.33,48.8h-52.51c.53-28.64.8-57.55.8-99.72s-.27-73.19-.8-99.18h79.03c1.32,16.18,1.86,30.23,3.18,46.94.53,10.08,1.59,25.46,2.65,38.98h1.59c1.33-13.52,2.13-28.9,2.66-38.98,1.32-16.44,2.12-30.76,3.18-46.94H919.49Z"/><path d="M1034.84,77.3c-.26,7.42-.26,19.36-.26,29.7,0,11.4,0,23.87.26,31.56-15.38-.27-31.56-.53-44.55-.53v9.55c14.85,0,30.5-.27,42.96-1.06-.26,12.73-.26,37.92-.26,52.5-11.94-.79-28.12-1.06-42.7-1.06v9.82c13.26,0,30.5-.27,44.55-.53,0,8.75-.26,22.01-.26,34.21s.26,25.46.26,34.74h-106.61c.53-28.91.8-57.02.8-99.45s-.27-70.81-.8-99.45H1034.84Z"/></svg></h2>
+   <p><strong>I bridge the gap between high-level Creative Direction and meticulous Project Organization.</strong> For the past 6 years, I've been honing a signature illustrative language and crafting marketing-driven design that actually converts.</p>
+   <p>I don't just manage projects; I evolve them. My philosophy is simple: <strong>Becoming &gt; Being.</strong></p>
+   <div class="exp">
+    <div class="job now"><div class="y">’23 - Now</div><div class="r">Design Lead</div><div class="w">No Limit Creatives. USA.</div></div>
+    <div class="job"><div class="y">’21 - ’23</div><div class="r">Graphic Designer</div><div class="w">No Limit Creatives. USA.</div></div>
+    <div class="job"><div class="y">’22 - ’23</div><div class="r">Illustration Teacher</div><div class="w">Escuela Da Vinci. Argentina.</div></div>
+   </div>
+ </div>
+</section>
+
+<section class="nut band">
+  <div class="wrap">
+  <div class="nleft">
+  <h2 class="stitle tilt nut-t" aria-label="My work in a nutshell"><svg viewBox="40.6 92.9 1197.2 434.8" aria-hidden="true" fill="currentColor"><path d="M210.65,95.58c-.54,25.99-.8,55.7-.8,99.19s0,71.07.8,99.71h-59.67c.79-18.3,1.32-30.23,1.59-49.32,0-11.67.79-25.73,1.59-40.05l-1.59-.26c-2.39,15.91-4.78,31.02-6.37,40.31l-8.75,49.32h-24.93l-9.28-49.32c-1.59-9.02-4.24-24.93-6.63-40.31l-1.33.26c.8,14.06,1.6,27.58,1.86,40.58,0,18.83.8,31.29,1.33,48.79h-52.51c.53-28.64.79-57.54.79-99.71s-.26-73.2-.79-99.19h79.03c1.32,16.18,1.85,30.24,3.18,46.94.53,10.08,1.59,25.46,2.65,38.99h1.59c1.33-13.53,2.12-28.91,2.65-38.99,1.33-16.44,2.13-30.76,3.19-46.94H210.65Z"/><path d="M337.14,95.58c-4.24,23.61-18.03,109.27-22.54,134.46.26,32.09.79,56.75,1.06,64.71-11.67-.53-28.91-.8-42.17-.8s-30.76.27-42.16.8c.26-8.22.79-33.68.79-66.57-4.77-27.84-18.56-109.26-22.81-132.6h62.59c-.26,9.55.27,38.72,1.59,68.96.8,10.87,1.86,25.72,2.65,37.39h2.13c.79-11.93,1.85-26.79,2.65-37.39,2.12-30.24,2.65-59.41,2.65-68.96H337.14Z"/><path d="M563.61,95.58c-5.83,50.66-16.44,176.63-18.03,198.9-8.22,0-20.69-.53-34.74-.53-20.16,0-31.83.27-36.6.53-.8-9.54-1.33-32.62-2.65-58.87-.8-17.77-1.33-39.51-1.86-59.14h-1.06c-.8,19.63-1.59,41.64-2.92,59.4-1.59,26.26-2.65,49.86-3.45,58.61-7.42.27-20.15-.53-34.74-.53-18.29,0-28.9.27-33.68.53-1.85-25.46-12.46-148.24-18.56-198.9h62.32c0,13,0,55.43,1.86,88.05.26,10.61,1.06,25.46,1.85,38.19h1.07c.53-13,1.06-27.32,1.59-38.45,2.65-32.89,5.3-74.26,5.3-87.78,7.69,0,21.75.53,29.97.53s22.8-.53,30.49-.54c-.26,11.41.27,54.9,1.86,88.05.53,10.61,1.06,25.46,1.59,38.19h1.33c.53-13,1.32-27.32,2.12-38.45,2.12-32.89,3.98-73.73,3.98-87.79H563.61Z"/><path d="M629.91,297.14c-51.98,0-69.22-24.67-69.22-107.68s21.22-96.53,69.48-96.53,70.28,16.98,70.28,96.53S682.42,297.14,629.91,297.14ZM636.54,188.4c0-37.12-1.33-40.84-6.37-40.84s-6.36,3.72-6.36,40.84c0,41.64,1.32,45.88,6.36,45.88S636.54,230.04,636.54,188.4Z"/><path d="M805.2,214.39c21.48,3.19,30.49,11.67,32.61,37.4,1.06,12.2,2.13,32.35,3.19,42.69h-52.25c-7.95,0-10.34-3.18-10.61-12.46-1.06-45.35-2.38-50.92-10.07-50.92h-1.59c.26,25.19,1.32,47.21,2.65,63.38h-62.85c.53-28.64.79-57.01.79-99.45s0-70.8-.79-99.45h78.23c36.86,0,54.63,10.35,54.63,57.55,0,42.43-9.01,55.96-33.94,59.67V214.39ZM765.68,143.59c0,15.64,0,31.55.27,46.94h3.71c7.16,0,9.02-4.51,9.02-24.4s-2.39-22.81-8.76-22.81L765.68,143.59Z"/><path d="M948.66,199.81c25.46,1.59,30.5,14.58,31.82,32.35,2.13,28.38,3.19,51.72,5.04,62.32h-56.22c-6.36,0-9.01-2.12-9.28-8.75-1.06-25.99-2.65-53.57-7.69-68.15h-2.92c0,28.64.27,54.36.53,76.9h-64.18c.53-28.64.8-57.01.8-99.45s-.27-71.07-.8-99.45h64.18c-.53,24.14-.53,54.11-.53,84.34h1.86c2.12-8.49,4.51-17.5,5.57-24.67,3.97-31.55,5.57-48.26,6.36-59.67h62.85c-8.48,35.54-6.89,101.31-37.39,102.9V199.81Z"/><path d="M1028.47,294.48c.54-28.37.54-57.28.54-99.45s0-71.07-.54-99.45h65.77c-.26,28.38-.53,57.02-.53,99.19s.27,71.34.53,99.71H1028.47Z"/><path d="M1237.71,95.58c-.26,10.35-.79,57.02-.79,99.19,0,44.55,0,74.78.79,99.71h-62.85c-3.45-14.05-6.1-25.99-9.28-38.45-3.71-14.59-6.63-30.76-9.28-46.68l-1.06.27c1.06,18.3,1.59,34.74,1.85,50.12.27,17.24.27,29.7.8,34.74h-54.9c.27-27.31.27-57.01.27-99.45s.26-71.07-.27-99.45h67.1c1.32,10.61,6.1,32.36,9.54,53.31,2.39,10.87,4.78,24.4,6.63,38.45h1.06c-.79-15.38-1.59-29.7-1.85-39.51,0-19.1-.53-36.6-1.33-52.25H1237.71Z"/><path d="M115.7,524.71c.27-7.16.53-18.83.53-33.41h-12.99c0,14.05.27,25.72.53,33.41h-62.06c6.37-50.65,16.71-174.23,17.77-198.9h105.29c2.12,25.46,12.99,148.25,19.62,198.9H115.7ZM110.4,441.71h5.3c-.53-18.83-1.32-38.19-2.91-55.96-.8-6.63-1.33-18.83-1.86-28.91h-1.59c-.53,10.08-1.33,22.01-1.86,28.91-1.59,17.77-2.38,37.13-3.18,55.96H110.4Z"/><path d="M361.8,325.81c-.27,10.35-.8,57.02-.8,99.19,0,44.55,0,74.78.8,99.71h-62.85c-3.45-14.05-6.1-25.99-9.28-38.45-3.72-14.59-6.63-30.76-9.29-46.68l-1.06.27c1.06,18.3,1.59,34.74,1.86,50.12.26,17.24.26,29.7.79,34.74h-54.89c.26-27.31.26-57.01.26-99.45s.27-71.07-.26-99.45h67.09c1.33,10.61,6.1,32.36,9.55,53.31,2.39,10.87,4.77,24.4,6.63,38.45h1.06c-.79-15.38-1.59-29.7-1.85-39.51,0-19.1-.54-36.6-1.33-52.25H361.8Z"/><path d="M504.47,325.81c-.53,20.16-.53,40.31-.53,70.02v68.42c0,46.67-13.26,63.38-66.83,63.38s-67.09-16.71-67.09-63.38c0-21.22.26-50.39.26-68.42,0-29.71-.53-49.86-.8-70.02h64.71c-.26,40.58-.79,92.03-.79,125.71,0,6.89,1.59,9.55,5.3,9.55,3.45,0,5.04-2.66,5.04-9.55,0-33.68-.53-85.13-.53-125.71H504.47Z"/><path d="M611.07,325.81c-.26,9.55-.26,24.4-.26,37.93s0,28.64.26,39.25l-16.44-.27c.27,56.22.53,109.53.8,122.26-9.02-.8-24.14-.8-35.01-.8s-25.99,0-35.54.8c.8-12.73,1.06-66.04,1.33-122.26l-16.71.27c.27-10.61.27-26.26.27-39.25s0-28.38-.27-37.93H611.07Z"/><path d="M685.85,393.44c.27-4.77.27-8.75.27-12.2,0-7.42-1.33-11.4-5.57-11.4-3.45,0-5.3,3.18-5.3,9.28,0,12.46,2.12,18.56,19.36,25.46,31.29,11.4,41.37,25.46,41.37,65.24s-15.39,57.81-61,57.81c-48.27,0-59.67-13.79-59.67-49.06,0-7.43.27-15.65.8-24.4,9.01.53,21.74,1.33,33.94,1.33,5.31,0,10.61,0,13.53-.27-.27,5.04-.27,9.28-.27,12.73,0,7.69,1.33,11.67,5.31,11.67,3.71,0,5.03-3.18,5.03-10.34,0-14.06-2.38-18.83-18.29-24.14-34.74-10.6-41.11-27.84-41.11-64.44,0-42.43,17.5-57.81,61-57.81,48.53,0,59.13,14.58,59.13,50.39,0,6.36-.26,13.52-.53,21.48-8.22-.8-21.74-1.33-32.08-1.33H685.85Z"/><path d="M876.52,325.81c-.26,28.65-.53,57.29-.53,99.45s.27,70.55.53,99.45h-62.85c.27-18.83.27-44.02.53-67.09h-10.34c0,23.07.27,48.26.53,67.09h-62.85c.53-28.64.79-57.28.79-99.45s-.26-70.8-.79-99.45h62.85c-.26,18.83-.53,44.29-.53,67.1,1.59.26,3.45.26,5.3.26h5.04c-.26-23.07-.26-48.79-.53-67.36H876.52Z"/><path d="M991.61,325.81c-.26,7.43-.26,19.36-.26,29.71,0,11.4,0,23.86.26,31.56-15.38-.27-31.56-.54-44.55-.54v9.55c14.85,0,30.5-.26,42.96-1.06-.26,12.73-.26,37.92-.26,52.51-11.94-.8-28.11-1.06-42.7-1.06v9.81c13.26,0,30.5-.26,44.55-.53,0,8.75-.26,22.01-.26,34.21s.26,25.46.26,34.74h-106.61c.53-28.9.8-57.01.8-99.45s-.27-70.8-.8-99.45H991.61Z"/><path d="M1066.13,448.6c6.1,0,12.73-.26,19.36-.53-.27,11.4-.27,24.4-.27,37.13s0,27.31.27,39.51h-86.19c.27-15.11.8-57.01.8-99.45s0-80.35-.8-99.45h67.63c-.27,14.06-.8,57.29-.8,98.39V448.6Z"/><path d="M1157.62,448.6c6.1,0,12.73-.26,19.36-.53-.27,11.4-.27,24.4-.27,37.13s0,27.31.27,39.51h-86.19c.26-15.11.79-57.01.79-99.45s0-80.35-.79-99.45h67.62c-.26,14.06-.79,57.29-.79,98.39V448.6Z"/></svg></h2>
+  <div>
+   <p>I excel in different areas within creativity and graphic design. But the ones I feel more comfortable with are:</p>
+   <ul class="skills"><li><a href="#illustration">Illustration<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="#work" data-cat="Flyers">Flyer Design<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="#work" data-cat="Lettering">Lettering<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="#work" data-cat="Social Media">Social Media<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+  </div>
+  </div>
+  <div class="nright"><svg class="nport" viewBox="190 180 880 1170" role="img" aria-label="Illustrated self-portrait of Santiago in a purple cap"><style>.pt0, .pt1 { fill: #ff9100; } .pt2 { fill: #e86e00; } .pt3, .pt4 { stroke-width: 8.09px; } .pt3, .pt4, .pt5, .pt6, .pt7, .pt8, .pt1 { stroke-miterlimit: 10; } .pt3, .pt4, .pt5, .pt7, .pt8, .pt1 { stroke: #060377; } .pt3, .pt5, .pt9, .pt6, .pt7, .pt8 { fill: none; } .pt10, .pt4 { fill: #ff7f00; } .pt5 { stroke-width: 15px; } .pt6 { stroke: #ff7f00; stroke-linecap: round; stroke-width: 50px; } .pt7 { stroke-width: 12.14px; } .pt11 { fill: #ea7b03; } .pt12 { fill: #7468ea; } .pt13 { fill: #fc7200; } .pt14 { fill: #060377; } .pt8, .pt1 { stroke-width: 10px; } .pt15 { fill: #ef7d00; } .pt16 { fill: #d8d7ff; } .pt17 { fill: #d87600; }</style><rect class="pt16" x="133.22" y="1627.64" width="1131.43" height="1396.57"/>
+  <path class="pt12" d="M398.98,1358h208.76s0-482.64,0-482.64h-23.82c-102.14,0-184.94,82.8-184.94,184.94v297.7Z"/>
+  <path class="pt12" d="M453.57,1356.44v-362.03c0-124.9,101.25-226.15,226.14-226.15h0c201.09,0,364.1,163.01,364.1,364.1v224.08H453.57Z"/>
+  <circle class="pt14" cx="676.87" cy="953.28" r="185.02"/>
+  <path class="pt12" d="M219.67,441.5s19.42-65.58,136.91-64.97l-31.45,91.9L219.67,441.5Z"/>
+  <path class="pt14" d="M319.14,426.43l-66.02-4.22c-29.69-1.9-47.96,31.86-30.15,55.68l90.44,120.92L319.14,426.43Z"/>
+  <path class="pt10" d="M863.49,629.71l-4.82,99.28-3.81,78.55-6.94,142.79c-4.46,91.8-80.19,163.95-172.11,163.95-76.3,0-137.79-48.38-161.69-112.59-9.42-25.28-12.99-53.02-9.36-81.23,1.61-12.51,4.65-25.11,9.22-37.63l92.5-253.12H863.49Z"/>
+  <path class="pt2" d="M775.04,893.48c-57.75,93.16-191.55,107.43-260.92,108.21-9.42-25.28-12.99-53.02-9.36-81.23L775.04,893.48Z"/>
+  <circle class="pt2" cx="349.67" cy="715.93" r="146.83"/>
+  <path class="pt10" d="M863.49,535.02v173.99c0,130.65-105.91,236.56-236.56,236.56h-92.82c-130.64,0-236.55-105.91-236.55-236.56v-173.99c0-38.48,7.68-75.15,21.58-108.59l540.63,62.61C862.22,504.01,863.49,519.36,863.49,535.02Z"/>
+  <path class="pt11" d="M300.39,494.87s11.63-54.81,97.97-78.87c-68.45-3.08-79.22,10.43-79.22,10.43C319.14,426.43,298.01,473.82,300.39,494.87Z"/>
+  <path class="pt2" d="M858.67,728.99l-3.81,78.55c-80.26-12.69-96.23-68.9-96.23-68.9L858.67,728.99Z"/>
+  <path class="pt12" d="M860.46,489.04l-540.62-62.61c42.58-102.39,143.57-174.38,261.38-174.38,78.13,0,148.88,31.67,200.09,82.88C822.26,375.88,850.71,429.32,860.46,489.04Z"/>
+  <circle class="pt10" cx="863.49" cy="635.87" r="146.83"/>
+  <circle class="pt10" cx="554.11" cy="925.03" r="62.26"/>
+  <path class="pt13" d="M661.55,656.53h-125.31c-3.91,0-7.71,1.35-10.73,3.84l-14.42,11.84c-4.26,3.51-9.97,4.71-15.29,3.22l-140.21-39.2c-5.98-1.68-10.11-7.12-10.11-13.33v-27.01c0-5.85-4.74-10.6-10.6-10.6h-17.05c-5.85,0-10.59,4.75-10.59,10.6v104.73c0,112.57,91.26,203.83,203.83,203.83h71.02c58.92,0,113.39-31.37,142.96-82.33l7.21-12.42c9.23-15.9,14.09-33.96,14.09-52.34v-243.8c0-5.86-4.74-10.6-10.59-10.6h-16.44c-5.85,0-10.59,4.74-10.59,10.6v59.09"/>
+  <line class="pt9" x1="859.78" y1="489.04" x2="859.77" y2="489.04"/>
+  <circle class="pt12" cx="739.37" cy="227.1" r="40.44"/>
+  <path class="pt13" d="M687.8,437.66c3.46-26.94,28.11-45.97,55.06-42.51,26.94,3.47,45.97,28.12,42.51,55.06L687.8,437.66Z"/>
+  <rect class="pt14" x="510.14" y="530.71" width="152.64" height="25.8" rx="12.9" ry="12.9"/>
+  <path class="pt10" d="M629.33,674.26c10.61,0,18.74,9.31,17.44,19.83-5.39,43.56-28.18,76.27-55.48,76.27s-50.08-32.71-55.47-76.27c-1.3-10.52,6.83-19.83,17.44-19.83H629.33Z"/>
+  <path class="pt7" d="M323.28,511.24c0-39.86,32.3-72.16,72.15-72.16s72.16,32.3,72.16,72.16"/>
+  <line class="pt7" x1="512.61" y1="461.28" x2="666.18" y2="484.72"/>
+  <line class="pt3" x1="907.32" y1="542.02" x2="832.07" y2="716.55"/>
+  <line class="pt3" x1="833.92" y1="569.16" x2="868.46" y2="626.51"/>
+  <circle class="pt10" cx="604.61" cy="530.66" r="20.81"/>
+  <rect class="pt14" x="319.88" y="530.71" width="152.64" height="25.8" rx="12.9" ry="12.9"/>
+  <circle class="pt10" cx="414.35" cy="530.66" r="20.81"/>
+  <path class="pt14" d="M626.82,689.32c0,33.26-15.91,60.23-35.53,60.23s-35.52-26.97-35.52-60.23H626.82Z"/>
+  <path class="pt12" d="M-745.77,2708.41h0c113.15,0,204.88,91.73,204.88,204.88v193.58h0-153.54l-8.46,89.97h-459.85s-7.64-78.94-7.64-78.94l-59.27,7.29v-.5s0-130.24,0-130.24c0-113.15,91.73-204.88,204.88-204.88h185.98v-81.16S-744.79,2709.39-745.77,2708.41Z"/>
+  <circle class="pt14" cx="-893.37" cy="2831.28" r="228.57"/>
+  <path class="pt12" d="M-1458.2,2199.02s24-81.02,169.14-80.26l-38.85,113.52L-1458.2,2199.02Z"/>
+  <path class="pt14" d="M-1335.3,2180.4l-81.57-5.21c-36.68-2.34-59.25,39.36-37.25,68.78l111.73,149.39L-1335.3,2180.4Z"/>
+  <path class="pt0" d="M-662.81,2431.54l-5.96,122.65-4.71,97.04-8.57,176.41c-5.51,113.41-99.07,202.54-212.62,202.54-94.27,0-170.23-59.77-199.76-139.09-11.63-31.24-16.05-65.51-11.56-100.35,1.99-15.46,5.74-31.03,11.39-46.49l114.27-312.71H-662.81Z"/>
+  <path class="pt17" d="M-772.08,2757.4c-71.35,115.09-236.65,132.72-322.35,133.69-11.63-31.24-16.05-65.51-11.56-100.35L-772.08,2757.4Z"/>
+  <circle class="pt17" cx="-1297.6" cy="2538.06" r="181.39"/>
+  <path class="pt0" d="M-662.81,2314.55v214.95c0,161.41-130.84,292.25-292.25,292.25h-114.67c-161.4,0-292.24-130.84-292.24-292.25v-214.95c0-47.53,9.49-92.84,26.67-134.15l667.89,77.35C-664.38,2276.24-662.81,2295.21-662.81,2314.55Z"/>
+  <path class="pt11" d="M-1358.48,2264.95s14.37-67.71,121.04-97.43c-84.57-3.81-97.86,12.88-97.86,12.88C-1335.3,2180.4-1361.42,2238.95-1358.48,2264.95Z"/>
+  <path class="pt17" d="M-668.77,2554.19l-4.71,97.04c-99.15-15.68-118.88-85.12-118.88-85.12L-668.77,2554.19Z"/>
+  <path class="pt12" d="M-666.56,2257.75l-667.89-77.35c52.61-126.49,177.37-215.43,322.91-215.43,96.53,0,183.93,39.13,247.19,102.39C-713.76,2117.95-678.61,2183.97-666.56,2257.75Z"/>
+  <circle class="pt0" cx="-662.81" cy="2439.15" r="181.39"/>
+  <circle class="pt0" cx="-1045.02" cy="2796.37" r="76.92"/>
+  <path class="pt15" d="M-912.3,2464.66h-154.8c-4.84,0-9.52,1.68-13.26,4.75l-17.81,14.63c-5.27,4.33-12.32,5.82-18.89,3.98l-173.22-48.43c-7.39-2.07-12.49-8.8-12.49-16.47v-33.37c0-7.23-5.86-13.09-13.09-13.09h-21.06c-7.23,0-13.09,5.86-13.09,13.09v129.39c0,139.07,112.74,251.81,251.81,251.81h87.74c72.79,0,140.08-38.75,176.62-101.71l8.9-15.35c11.4-19.64,17.41-41.95,17.41-64.66v-301.19c0-7.23-5.86-13.09-13.09-13.09h-20.3c-7.23,0-13.09,5.86-13.09,13.09v73.01"/>
+  <line class="pt9" x1="-667.4" y1="2257.75" x2="-667.41" y2="2257.75"/>
+  <circle class="pt12" cx="-816.16" cy="1934.15" r="49.96"/>
+  <path class="pt11" d="M-879.87,2194.28c4.28-33.28,34.74-56.8,68.02-52.52,33.29,4.28,56.8,34.73,52.52,68.02L-879.87,2194.28Z"/>
+  <rect class="pt14" x="-1099.34" y="2309.24" width="188.57" height="31.87" rx="-361.1" ry="-361.1"/>
+  <path class="pt0" d="M-952.1,2486.57c13.1,0,23.15,11.5,21.54,24.5-6.66,53.82-34.81,94.23-68.53,94.23s-61.87-40.41-68.53-94.23c-1.61-13,8.44-24.5,21.54-24.5H-952.1Z"/>
+  <path class="pt5" d="M-1330.2,2285.17c0-49.23,39.91-89.14,89.14-89.14s89.15,39.91,89.15,89.14"/>
+  <line class="pt5" x1="-1096.3" y1="2223.46" x2="-906.58" y2="2252.41"/>
+  <rect class="pt2" x="326.71" y="562.52" width="94.86" height="10.29" rx="5.14" ry="5.14"/>
+  <rect class="pt2" x="520.24" y="562.52" width="134.22" height="10.29" rx="5.14" ry="5.14"/>
+  <line class="pt8" x1="-608.68" y1="2323.2" x2="-701.63" y2="2538.82"/>
+  <line class="pt8" x1="-699.34" y1="2356.73" x2="-656.68" y2="2427.59"/>
+  <circle class="pt0" cx="-982.64" cy="2309.17" r="25.71"/>
+  <rect class="pt14" x="-1334.39" y="2309.24" width="188.57" height="31.87" rx="-478.62" ry="-478.62"/>
+  <circle class="pt0" cx="-1217.69" cy="2309.17" r="25.71"/>
+  <path class="pt1" d="M-1099.49,2461.11c-31.45,29.2-80.62,27.38-109.83-4.08-29.2-31.46-27.37-80.63,4.09-109.83,31.45-29.2,80.63-27.37,109.83,4.08"/>
+  <path class="pt14" d="M-955.2,2505.17c0,41.1-19.65,74.42-43.89,74.42s-43.88-33.32-43.88-74.42H-955.2Z"/>
+  <line class="pt8" x1="-696.8" y1="2993.98" x2="-664.8" y2="3029.79"/>
+  <path class="pt4" d="M510.03,653.65c-25.46,23.64-65.27,22.16-88.9-3.3-23.64-25.47-22.16-65.27,3.3-88.91,25.46-23.63,65.27-22.15,88.9,3.31"/>
+  <line class="pt8" x1="-1168.83" y1="2976.08" x2="-1200.83" y2="3011.89"/>
+  <path class="pt14" d="M-1166.76,3155.3c-1.23,0-2.44-.04-3.65-.1-19.44-.73-36.44-5.57-47.18-12.68-7.59-5.02-12.06-11.18-12.06-17.83,0-5.79,3.38-11.2,9.26-15.81,9.55-7.52,25.71-12.92,44.65-14.39,1.02-.09,2.05-.15,3.08-.21L-1166.76,3155.3Z"/>
+  <path class="pt0" d="M-1166.76,3196.84h-46.3l-4.53-54.32-2.8-33.64c9.55-7.52,25.71-12.92,44.65-14.39l5.33,60.71L-1166.76,3196.84Z"/>
+  <polyline class="pt8" points="-1162.74 3196.84 -1166.76 3155.3 -1172.66 3094.28 -1182.61 2991.31"/>
+  <path class="pt14" d="M-540.88,3106.87c0,4.77-4.09,9.26-11.28,13.16-15.64,8.51-45.97,14.27-80.81,14.27-23.62,0-45.16-2.65-61.46-7l4.05-41.88c15.75-3.74,35.7-5.98,57.41-5.98,35.32,0,65.99,5.92,81.44,14.62C-544.73,3097.88-540.88,3102.24-540.88,3106.87Z"/>
+  <path class="pt0" d="M-551.53,3094.06l-.63,25.97-1.85,76.81h-147.15l6.73-69.54,4.05-41.88c15.75-3.74,35.7-5.98,57.41-5.98C-597.65,3079.44-566.98,3085.36-551.53,3094.06Z"/>
+  <line class="pt8" x1="-683.02" y1="3009.22" x2="-702.89" y2="3214.74"/>
+  <g>
+    <line class="pt3" x1="790.47" y1="1202.48" x2="792.17" y2="1356.44"/>
+    <line class="pt3" x1="805.9" y1="1187.05" x2="775.04" y2="1217.91"/>
+  </g>
+  <path class="pt10" d="M-383.82,844.49l14.68,119.57-84.96-4.95s19.45-73.99,30.28-115.48l-62.9,50.15,91.04-224.1,70.32,228.74L-383.82,844.49Z"/>
+  <polygon class="pt10" points="-778.81 1015.37 -765.96 908.63 -757.46 1015.37 -647.46 1033.01 -756.38 1041.07 -771.84 1124.06 -777.72 1038.68 -883.58 1021.9 -778.81 1015.37"/>
+  <path class="pt6" d="M-503.83,147.4c0-15.49,4.21-34.01,30.39-34.01,14.09,0,139.89,124.2,139.89,29.71,0-9.39-14.3-68.72-19.45-76.58s-23.07-37.7-55.73-37.7c-47.88,0-72.98,28.25-116.63,34.17"/></svg></div>
+ </div>
+</section>
+
+<section class="ill band" id="illustration">
+ <div class="wrap ill-head">
+<h2 class="stitle tilt ill-t" aria-label="Illustration"><svg viewBox="46 55 1360 206" aria-hidden="true" fill="currentColor"><path d="M46.85,257.01c.53-28.38.53-57.29.53-99.45s0-71.08-.53-99.45h65.76c-.26,28.37-.53,57.02-.53,99.18s.27,71.34.53,99.72H46.85Z"/><path d="M188.19,180.89c6.1,0,12.73-.26,19.36-.53-.26,11.41-.26,24.4-.26,37.13s0,27.32.26,39.52h-86.19c.27-15.12.8-57.02.8-99.45s0-80.36-.8-99.45h67.63c-.27,14.05-.8,57.28-.8,98.39V180.89Z"/><path d="M279.68,180.89c6.1,0,12.73-.26,19.36-.53-.27,11.41-.27,24.4-.27,37.13s0,27.32.27,39.52h-86.19c.26-15.12.79-57.02.79-99.45s0-80.36-.79-99.45h67.62c-.26,14.05-.79,57.28-.79,98.39V180.89Z"/><path d="M438.53,58.11c-.53,20.15-.53,40.31-.53,70.01v68.42c0,46.68-13.26,63.38-66.83,63.38s-67.1-16.7-67.1-63.38c0-21.21.27-50.39.27-68.42,0-29.7-.53-49.86-.8-70.01h64.71c-.27,40.57-.8,92.02-.8,125.7,0,6.9,1.59,9.55,5.31,9.55,3.45,0,5.04-2.65,5.04-9.55,0-33.68-.53-85.13-.53-125.7H438.53Z"/><path d="M515.16,125.73c.27-4.77.27-8.75.27-12.2,0-7.42-1.33-11.4-5.57-11.4-3.45,0-5.31,3.18-5.31,9.28,0,12.47,2.13,18.57,19.36,25.46,31.3,11.41,41.38,25.46,41.38,65.24s-15.39,57.81-61,57.81c-48.27,0-59.67-13.79-59.67-49.06,0-7.42.26-15.64.8-24.4,9.01.53,21.74,1.33,33.94,1.33,5.3,0,10.61,0,13.53-.27-.27,5.04-.27,9.29-.27,12.73,0,7.69,1.33,11.67,5.3,11.67,3.72,0,5.04-3.18,5.04-10.34,0-14.06-2.38-18.83-18.3-24.13-34.74-10.61-41.1-27.85-41.1-64.45,0-42.43,17.5-57.81,60.99-57.81,48.54,0,59.14,14.59,59.14,50.39,0,6.36-.26,13.52-.53,21.48-8.22-.8-21.74-1.33-32.09-1.33H515.16Z"/><path d="M669.77,58.11c-.27,9.55-.27,24.4-.27,37.92s0,28.64.27,39.25l-16.45-.26c.27,56.22.53,109.52.8,122.25-9.02-.79-24.13-.79-35.01-.79s-25.99,0-35.53.79c.79-12.73,1.06-66.03,1.32-122.25l-16.71.26c.27-10.61.27-26.25.27-39.25s0-28.37-.27-37.92H669.77Z"/><path d="M774.51,176.92c21.48,3.18,30.5,11.67,32.62,37.39,1.06,12.2,2.12,32.35,3.19,42.7h-52.25c-7.95,0-10.34-3.19-10.61-12.47-1.06-45.35-2.38-50.92-10.07-50.92h-1.6c.27,25.2,1.33,47.21,2.66,63.39h-62.86c.54-28.65.8-57.02.8-99.45s0-70.81-.8-99.45h78.24c36.86,0,54.63,10.34,54.63,57.55,0,42.43-9.02,55.95-33.95,59.67V176.92ZM735,106.11c0,15.65,0,31.56.26,46.94h3.72c7.16,0,9.01-4.51,9.01-24.4s-2.38-22.81-8.75-22.81L735,106.11Z"/><path d="M882.45,257.01c.26-7.16.53-18.83.53-33.42h-13c0,14.06.27,25.73.53,33.42h-62.05c6.36-50.66,16.7-174.24,17.76-198.9h105.29c2.12,25.46,12.99,148.24,19.62,198.9H882.45ZM877.14,174h5.31c-.53-18.83-1.33-38.19-2.92-55.96-.8-6.63-1.33-18.83-1.86-28.9h-1.59c-.53,10.07-1.33,22.01-1.86,28.9-1.59,17.77-2.38,37.13-3.18,55.96H877.14Z"/><path d="M1047.4,58.11c-.27,9.55-.27,24.4-.27,37.92s0,28.64.27,39.25l-16.44-.26c.26,56.22.53,109.52.79,122.25-9.02-.79-24.13-.79-35.01-.79s-25.99,0-35.53.79c.79-12.73,1.06-66.03,1.32-122.25l-16.7.26c.26-10.61.26-26.25.26-39.25s0-28.37-.26-37.92H1047.4Z"/><path d="M1053.23,257.01c.53-28.38.53-57.29.53-99.45s0-71.08-.53-99.45h65.77c-.27,28.37-.54,57.02-.54,99.18s.27,71.34.54,99.72H1053.23Z"/><path d="M1194.31,259.66c-51.98,0-69.22-24.66-69.22-107.67s21.22-96.53,69.48-96.53,70.28,16.97,70.28,96.53S1246.82,259.66,1194.31,259.66ZM1200.94,150.93c0-37.13-1.33-40.84-6.37-40.84s-6.36,3.71-6.36,40.84c0,41.63,1.32,45.88,6.36,45.88S1200.94,192.56,1200.94,150.93Z"/><path d="M1405.4,58.11c-.27,10.34-.8,57.02-.8,99.18,0,44.56,0,74.79.8,99.72h-62.86c-3.44-14.06-6.09-25.99-9.28-38.46-3.71-14.58-6.63-30.76-9.28-46.67l-1.06.26c1.06,18.3,1.59,34.74,1.86,50.13.26,17.23.26,29.7.79,34.74h-54.89c.26-27.32.26-57.02.26-99.45s.27-71.08-.26-99.45h67.09c1.33,10.61,6.1,32.35,9.55,53.3,2.39,10.88,4.77,24.4,6.63,38.46h1.06c-.8-15.39-1.59-29.71-1.86-39.52,0-19.09-.53-36.6-1.32-52.24H1405.4Z"/></svg></h2>
+  <p>For me, <strong>Illustration is a way to understand life</strong>, my comfort zone, my inner self speaking through images. <strong>I have been developing my own visual language for over 8 years.</strong></p>
+ </div>
+ <div class="wrap">
+  <div class="fan">
+   <figure class="post" data-art="but-i-say-no" role="button" tabindex="0" aria-label="View 2024 illustration"><div class="pimg"><img src="img/art/but-i-say-no.webp" alt="Textured portrait with the words But I say no, 2024"></div><figcaption class="yr">2024</figcaption></figure>
+   <figure class="post" data-art="poster-2025" role="button" tabindex="0" aria-label="View 2025 illustration"><div class="pimg"><img src="img/poster-2025.webp" alt="Still life of everyday objects in yellow and navy ink, 2025"></div><figcaption class="yr">2025</figcaption></figure>
+   <figure class="post" data-art="poster-2026" role="button" tabindex="0" aria-label="View 2026 illustration"><div class="pimg"><img src="img/poster-2026.webp" alt="Illustration of a group of animals among red flowers under a crescent moon, 2026"></div><figcaption class="yr">2026</figcaption></figure>
+  </div>
+ </div>
+ <div class="wall" aria-label="More illustration details">
+  <div class="track" id="t1"></div>
+  <div class="track b" id="t2"></div>
+ </div>
+ <div class="more"><a class="btn" href="https://www.instagram.com/santypego/" target="_blank" rel="noopener">See more on Instagram ↗</a></div>
+</section>
+
+<section class="work band" id="work">
+ <div class="wrap">
+  <div class="work-head">
+   <div class="wh-text">
+    <h2 class="stitle tilt work-t" aria-label="Branding / Lettering / Flyers"><svg viewBox="40 58 1154 750" aria-hidden="true" fill="currentColor"><path d="M157.21,165.62c5.04.27,9.29,1.06,12.47,2.39,14.58,5.57,18.56,22.27,18.56,46.14,0,40.31-9.81,51.98-47.47,51.98H53.79c.79-28.64.79-57.28.79-99.45s0-70.81-.79-99.45h86.19c29.17,0,47.47,8.75,47.47,49.59,0,29.44-4.25,37.66-17.77,44.03-3.45,1.59-7.69,2.38-12.47,3.18V165.62ZM117.43,149.71c6.1-.27,9.29-5.04,9.29-23.07,0-15.92-3.19-19.1-8.49-19.1-1.33,0-2.92,0-4.51.27-.26,11.67-.26,26.78-.26,41.9H117.43ZM126.72,201.42c0-17.77-2.92-21.74-8.49-21.74h-4.77c0,14.32.26,29.43.53,42.43h3.97C124.06,222.11,126.72,217.86,126.72,201.42Z"/><path d="M292.72,186.04c21.48,3.18,30.5,11.67,32.62,37.39,1.06,12.2,2.12,32.36,3.18,42.7h-52.24c-7.96,0-10.34-3.18-10.61-12.46-1.06-45.35-2.38-50.92-10.08-50.92h-1.59c.27,25.19,1.33,47.2,2.66,63.38h-62.86c.53-28.64.8-57.02.8-99.45s0-70.81-.8-99.45h78.24c36.86,0,54.63,10.34,54.63,57.55,0,42.43-9.02,55.96-33.95,59.67V186.04ZM253.21,115.23c0,15.65,0,31.56.26,46.94h3.72c7.16,0,9.01-4.51,9.01-24.4s-2.38-22.8-8.75-22.8L253.21,115.23Z"/><path d="M400.65,266.13c.27-7.16.53-18.83.53-33.42h-12.99c0,14.06.27,25.73.53,33.42h-62.06c6.37-50.65,16.71-174.23,17.77-198.9h105.29c2.12,25.46,12.99,148.25,19.62,198.9H400.65ZM395.35,183.12h5.3c-.53-18.83-1.32-38.19-2.91-55.95-.8-6.63-1.33-18.83-1.86-28.91h-1.59c-.53,10.08-1.33,22.01-1.86,28.91-1.59,17.76-2.38,37.12-3.18,55.95H395.35Z"/><path d="M608.3,67.23c-.27,10.34-.8,57.02-.8,99.19,0,44.55,0,74.78.8,99.71h-62.85c-3.45-14.06-6.1-25.99-9.28-38.45-3.72-14.59-6.63-30.77-9.29-46.68l-1.06.27c1.06,18.3,1.59,34.74,1.86,50.12.26,17.24.26,29.7.79,34.74h-54.89c.26-27.32.26-57.02.26-99.45s.27-71.07-.26-99.45h67.09c1.33,10.61,6.1,32.36,9.55,53.31,2.39,10.87,4.77,24.39,6.63,38.45h1.06c-.79-15.38-1.59-29.7-1.86-39.51,0-19.1-.53-36.6-1.32-52.25H608.3Z"/><path d="M691.03,67.23c42.44,0,62.06,11.67,62.06,89.11,0,94.41-16.44,109.79-63.12,109.79h-73.19c.26-28.38.53-57.02.53-99.18s-.27-71.61-.53-99.72H691.03ZM682.28,205.93c6.1,0,8.49-3.71,8.49-43.23s-2.65-44.02-8.49-44.02h-3.18c-.53,14.85-.53,30.5-.53,47.21s0,29.17.27,40.04H682.28Z"/><path d="M758.92,266.13c.53-28.38.53-57.28.53-99.45s0-71.07-.53-99.45h65.77c-.27,28.38-.53,57.02-.53,99.19s.26,71.33.53,99.71H758.92Z"/><path d="M968.16,67.23c-.27,10.34-.8,57.02-.8,99.19,0,44.55,0,74.78.8,99.71h-62.85c-3.45-14.06-6.1-25.99-9.29-38.45-3.71-14.59-6.63-30.77-9.28-46.68l-1.06.27c1.06,18.3,1.59,34.74,1.86,50.12.26,17.24.26,29.7.79,34.74h-54.89c.26-27.32.26-57.02.26-99.45s.27-71.07-.26-99.45h67.09c1.33,10.61,6.1,32.36,9.55,53.31,2.39,10.87,4.77,24.39,6.63,38.45h1.06c-.8-15.38-1.59-29.7-1.86-39.51,0-19.1-.53-36.6-1.32-52.25H968.16Z"/><path d="M1043.73,268.78c-50.91,0-69.74-18.83-69.74-105.02s19.36-99.18,70.54-99.18,66.3,12.73,66.3,61.26c0,5.57-.27,11.4-.53,17.5-9.28-.26-20.16-.26-32.36-.26-11.4,0-21.74,0-29.7.26.27-4.77.27-9.54.27-12.99,0-12.47-.8-16.18-4.78-16.18-6.1,0-7.42,9.55-7.42,50.39s1.86,48.53,9.28,48.53c4.77,0,7.16-3.18,7.96-14.85-2.92,0-5.84,0-8.49.26.27-5.56.27-19.89.27-26.25,0-7.43,0-14.85-.27-19.89,10.34.53,21.22.53,29.17.53,9.81,0,23.07,0,36.33-.53C1112.69,244.12,1103.4,268.78,1043.73,268.78Z"/><path d="M1132.31,61.13c9.81.27,23.34.27,29.17.27,4.51,0,19.36,0,30.23-.27-3.98,27.32-22.01,190.41-25.72,236.29-9.28-.26-23.34-.26-29.97-.26-10.34,0-23.6.26-29.44.26C1113.21,250.75,1129.92,93.49,1132.31,61.13Z" class="o"/><path d="M121.15,444.25c6.1,0,12.73-.27,19.36-.53-.27,11.4-.27,24.4-.27,37.12s0,27.32.27,39.52H54.32c.26-15.12.79-57.02.79-99.45s0-80.35-.79-99.45h67.62c-.26,14.06-.79,57.28-.79,98.39V444.25Z" class="o"/><path d="M252.41,321.46c-.26,7.43-.26,19.36-.26,29.7,0,11.41,0,23.87.26,31.56-15.38-.26-31.56-.53-44.55-.53v9.55c14.85,0,30.5-.27,42.96-1.06-.26,12.73-.26,37.92-.26,52.51-11.94-.8-28.11-1.06-42.7-1.06v9.81c13.26,0,30.5-.27,44.55-.53,0,8.75-.26,22.01-.26,34.21s.26,25.46.26,34.74h-106.61c.53-28.91.8-57.02.8-99.45s-.27-70.81-.8-99.45H252.41Z" class="o"/><path d="M359.02,321.46c-.26,9.55-.26,24.4-.26,37.92s0,28.65.26,39.25l-16.44-.26c.26,56.22.53,109.53.79,122.25-9.01-.79-24.13-.79-35-.79s-25.99,0-35.54.79c.8-12.72,1.06-66.03,1.33-122.25l-16.71.26c.26-10.6.26-26.25.26-39.25s0-28.37-.26-37.92H359.02Z" class="o"/><path d="M463.77,321.46c-.27,9.55-.27,24.4-.27,37.92s0,28.65.27,39.25l-16.44-.26c.26,56.22.53,109.53.79,122.25-9.02-.79-24.13-.79-35-.79s-25.99,0-35.54.79c.79-12.72,1.06-66.03,1.32-122.25l-16.7.26c.26-10.6.26-26.25.26-39.25s0-28.37-.26-37.92H463.77Z" class="o"/><path d="M576.21,321.46c-.27,7.43-.27,19.36-.27,29.7,0,11.41,0,23.87.27,31.56-15.39-.26-31.56-.53-44.56-.53v9.55c14.85,0,30.5-.27,42.96-1.06-.26,12.73-.26,37.92-.26,52.51-11.93-.8-28.11-1.06-42.7-1.06v9.81c13.26,0,30.5-.27,44.56-.53,0,8.75-.27,22.01-.27,34.21s.27,25.46.27,34.74h-106.61c.53-28.91.79-57.02.79-99.45s-.26-70.81-.79-99.45H576.21Z" class="o"/><path d="M682.81,440.27c21.48,3.18,30.5,11.67,32.62,37.39,1.06,12.2,2.12,32.36,3.18,42.7h-52.24c-7.96,0-10.34-3.18-10.61-12.46-1.06-45.35-2.38-50.92-10.08-50.92h-1.59c.27,25.19,1.33,47.2,2.66,63.38h-62.86c.53-28.64.8-57.02.8-99.45s0-70.81-.8-99.45h78.24c36.86,0,54.63,10.34,54.63,57.55,0,42.43-9.02,55.96-33.95,59.67V440.27ZM643.3,369.46c0,15.65,0,31.56.26,46.94h3.72c7.16,0,9.01-4.51,9.01-24.4s-2.38-22.8-8.75-22.8L643.3,369.46Z" class="o"/><path d="M723.38,520.36c.53-28.38.53-57.28.53-99.45s0-71.07-.53-99.45h65.77c-.27,28.38-.53,57.02-.53,99.19s.26,71.33.53,99.71H723.38Z" class="o"/><path d="M932.62,321.46c-.27,10.34-.8,57.02-.8,99.19,0,44.55,0,74.78.8,99.71h-62.86c-3.44-14.06-6.09-25.99-9.28-38.45-3.71-14.59-6.63-30.77-9.28-46.68l-1.06.27c1.06,18.29,1.59,34.74,1.86,50.12.26,17.24.26,29.7.79,34.74h-54.89c.26-27.32.26-57.02.26-99.45s.27-71.07-.26-99.45h67.09c1.33,10.61,6.1,32.36,9.55,53.31,2.39,10.87,4.77,24.39,6.63,38.45h1.06c-.8-15.38-1.59-29.7-1.86-39.51,0-19.1-.53-36.6-1.32-52.25H932.62Z" class="o"/><path d="M1008.19,523.01c-50.91,0-69.74-18.83-69.74-105.02s19.36-99.18,70.54-99.18,66.3,12.73,66.3,61.26c0,5.57-.27,11.4-.53,17.5-9.28-.26-20.16-.26-32.36-.26-11.4,0-21.74,0-29.7.26.27-4.77.27-9.54.27-12.99,0-12.47-.8-16.18-4.78-16.18-6.1,0-7.42,9.55-7.42,50.39s1.85,48.53,9.28,48.53c4.77,0,7.16-3.18,7.96-14.85-2.92,0-5.84,0-8.49.26.27-5.56.27-19.89.27-26.25,0-7.43,0-14.85-.27-19.89,10.34.53,21.22.53,29.17.53,9.81,0,23.07,0,36.33-.53C1077.15,498.35,1067.86,523.01,1008.19,523.01Z" class="o"/><path d="M72.62,569.59c9.81.27,23.33.27,29.17.27,4.51,0,19.36,0,30.23-.27-3.98,27.32-22.01,190.41-25.72,236.29-9.29-.26-23.34-.26-29.97-.26-10.34,0-23.6.26-29.44.26C53.52,759.21,70.23,601.95,72.62,569.59Z" class="o"/><path d="M197.52,659.49v8.49c12.73,0,25.19-.53,36.07-1.33-.27,17.24-.27,53.31-.27,72.14-10.08-.53-22.28-.8-34.21-1.06l1.33,36.86h-66.3c.53-28.11.79-57.28.79-99.45s-.26-71.34-.53-99.45h100.78c-.27,11.4-.53,28.91-.53,43.76,0,13.26.26,28.11.26,37.92-12.73-.26-25.99-.26-37.39-.53V659.49Z"/><path d="M308.63,698.48c6.1,0,12.73-.27,19.36-.53-.26,11.4-.26,24.39-.26,37.12s0,27.32.26,39.52h-86.19c.27-15.12.8-57.02.8-99.45s0-80.35-.8-99.45h67.63c-.27,14.06-.8,57.28-.8,98.39V698.48Z"/><path d="M445.47,575.69c-4.24,23.6-18.03,109.26-22.54,134.46.27,32.08.8,56.75,1.06,64.7-11.67-.53-28.91-.79-42.17-.79s-30.76.26-42.16.79c.26-8.22.79-33.68.79-66.56-4.77-27.85-18.56-109.26-22.8-132.6h62.58c-.26,9.55.27,38.72,1.59,68.95.8,10.87,1.86,25.73,2.66,37.4h2.12c.79-11.94,1.85-26.79,2.65-37.4,2.12-30.23,2.65-59.4,2.65-68.95H445.47Z"/><path d="M550.49,575.69c-.27,7.43-.27,19.36-.27,29.7,0,11.41,0,23.87.27,31.56-15.38-.26-31.56-.53-44.56-.53v9.55c14.85,0,30.5-.27,42.97-1.06-.27,12.73-.27,37.92-.27,52.51-11.93-.8-28.11-1.06-42.7-1.06v9.81c13.26,0,30.5-.27,44.56-.53,0,8.75-.27,22.01-.27,34.21s.27,25.46.27,34.74h-106.61c.53-28.91.79-57.02.79-99.45s-.26-70.81-.79-99.45H550.49Z"/><path d="M657.09,694.5c21.48,3.18,30.5,11.67,32.62,37.39,1.06,12.2,2.12,32.36,3.18,42.7h-52.24c-7.96,0-10.34-3.18-10.61-12.47-1.06-45.34-2.38-50.91-10.08-50.91h-1.59c.27,25.19,1.33,47.2,2.66,63.38h-62.86c.53-28.64.8-57.02.8-99.45s0-70.81-.8-99.45h78.24c36.86,0,54.63,10.34,54.63,57.55,0,42.43-9.02,55.96-33.95,59.67V694.5ZM617.58,623.69c0,15.65,0,31.56.26,46.94h3.72c7.16,0,9.01-4.51,9.01-24.4s-2.38-22.8-8.75-22.8L617.58,623.69Z"/><path d="M766.61,643.32c.27-4.78.27-8.76.27-12.2,0-7.43-1.33-11.41-5.57-11.41-3.45,0-5.31,3.19-5.31,9.29,0,12.46,2.13,18.56,19.36,25.45,31.3,11.41,41.38,25.46,41.38,65.24s-15.39,57.82-61,57.82c-48.27,0-59.67-13.79-59.67-49.07,0-7.42.26-15.64.8-24.39,9.01.53,21.74,1.32,33.94,1.32,5.31,0,10.61,0,13.53-.26-.27,5.04-.27,9.28-.27,12.73,0,7.69,1.33,11.66,5.31,11.66,3.71,0,5.03-3.18,5.03-10.34,0-14.05-2.38-18.83-18.29-24.13-34.75-10.61-41.11-27.85-41.11-64.44,0-42.43,17.5-57.82,60.99-57.82,48.54,0,59.14,14.59,59.14,50.39,0,6.37-.26,13.53-.53,21.48-8.22-.79-21.74-1.32-32.09-1.32H766.61Z"/></svg></h2>
+    <div class="wh-copy">
+     <p class="lead">Selection of a few interesting projects I’ve worked on.</p>
+     <p>For these, I used mainly <strong>Adobe Photoshop, Illustrator, and Procreate.</strong></p>
+     <p class="orig">All Illustrations are original work.</p>
+    </div>
+   </div>
+   <img class="octo" src="img/octo-full.webp" alt="Pencil sketch of an octopus holding a paint roller, a spray can and a paint tin" width="1400" height="856">
+  </div>
+  <div class="vbar">
+   <div class="chips" role="group" aria-label="Jump to a category" id="chips"></div>
+   <div class="ctrl"><button type="button" id="prev" aria-label="Previous page">↑</button><button type="button" id="next" aria-label="Next page">↓</button><span class="count" id="count"></span></div>
+  </div>
+  <div class="winbox">
+   <div class="win" id="gal" tabindex="0" aria-label="Project pages, scroll or use the up and down arrow keys"></div>
+   <span class="rail" aria-hidden="true"><b id="railb"></b></span>
+   <div class="vtag" id="vtag" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<section class="murals band" id="murals">
+ <div class="wrap">
+<h2 class="stitle tilt bts-t" aria-label="Beyond the screen"><svg viewBox="24 64 1169 437" aria-hidden="true" fill="currentColor"><path d="M128.31,165.62c5.04.27,9.28,1.06,12.46,2.39,14.59,5.57,18.57,22.27,18.57,46.14,0,40.31-9.81,51.98-47.47,51.98H24.88c.8-28.64.8-57.28.8-99.45s0-70.81-.8-99.45h86.19c29.17,0,47.47,8.75,47.47,49.59,0,29.44-4.24,37.66-17.77,44.03-3.44,1.59-7.69,2.38-12.46,3.18V165.62ZM88.53,149.71c6.1-.27,9.28-5.04,9.28-23.07,0-15.92-3.18-19.1-8.48-19.1-1.33,0-2.92,0-4.51.27-.27,11.67-.27,26.78-.27,41.9H88.53ZM97.81,201.42c0-17.77-2.91-21.74-8.48-21.74h-4.78c0,14.32.27,29.43.53,42.43h3.98C95.16,222.11,97.81,217.86,97.81,201.42Z"/><path d="M271.51,67.23c-.27,7.43-.27,19.36-.27,29.7,0,11.41,0,23.87.27,31.56-15.38-.26-31.56-.53-44.55-.53v9.55c14.85,0,30.49-.27,42.96-1.06-.27,12.73-.27,37.92-.27,52.51-11.93-.8-28.11-1.06-42.69-1.06v9.81c13.26,0,30.49-.27,44.55-.53,0,8.75-.27,22.01-.27,34.21s.27,25.46.27,34.74h-106.61c.53-28.91.8-57.02.8-99.45s-.27-70.81-.8-99.45H271.51Z"/><path d="M399.6,67.23c-4.24,23.6-18.03,109.26-22.54,134.46.26,32.09.79,56.75,1.06,64.71-11.67-.54-28.91-.8-42.17-.8s-30.76.26-42.16.8c.26-8.23.79-33.69.79-66.57-4.77-27.85-18.56-109.26-22.8-132.6h62.58c-.26,9.55.27,38.72,1.59,68.95.8,10.88,1.86,25.73,2.66,37.4h2.12c.79-11.94,1.85-26.79,2.65-37.4,2.12-30.23,2.65-59.4,2.65-68.95H399.6Z"/><path d="M463.25,268.78c-51.98,0-69.22-24.66-69.22-107.67s21.22-96.53,69.48-96.53,70.28,16.97,70.28,96.53S515.76,268.78,463.25,268.78ZM469.88,160.05c0-37.13-1.33-40.84-6.37-40.84s-6.36,3.71-6.36,40.84c0,41.64,1.33,45.88,6.36,45.88S469.88,201.69,469.88,160.05Z"/><path d="M674.34,67.23c-.27,10.34-.8,57.02-.8,99.19,0,44.55,0,74.78.8,99.71h-62.85c-3.45-14.06-6.1-25.99-9.28-38.45-3.72-14.59-6.63-30.77-9.29-46.68l-1.06.27c1.06,18.3,1.59,34.74,1.86,50.12.26,17.24.26,29.7.79,34.74h-54.89c.26-27.32.26-57.02.26-99.45s.27-71.07-.26-99.45h67.09c1.33,10.61,6.1,32.36,9.55,53.31,2.39,10.87,4.77,24.39,6.63,38.45h1.06c-.79-15.38-1.59-29.7-1.86-39.51,0-19.1-.53-36.6-1.32-52.25H674.34Z"/><path d="M757.07,67.23c42.44,0,62.06,11.67,62.06,89.11,0,94.41-16.44,109.79-63.12,109.79h-73.19c.26-28.38.53-57.02.53-99.18s-.27-71.61-.53-99.72H757.07ZM748.32,205.93c6.1,0,8.49-3.71,8.49-43.23s-2.65-44.02-8.49-44.02h-3.18c-.53,14.85-.53,30.5-.53,47.21s0,29.17.27,40.04H748.32Z"/><path d="M124.33,299.46c-.26,9.55-.26,24.4-.26,37.92s0,28.65.26,39.25l-16.44-.26c.27,56.22.53,109.53.8,122.25-9.02-.79-24.14-.79-35.01-.79s-25.99,0-35.54.79c.8-12.72,1.06-66.03,1.33-122.25l-16.71.26c.27-10.6.27-26.25.27-39.25s0-28.37-.27-37.92H124.33Z"/><path d="M265.15,299.46c-.27,28.64-.53,57.28-.53,99.45s.26,70.54.53,99.45h-62.86c.27-18.83.27-44.02.54-67.1h-10.35c0,23.08.27,48.27.53,67.1h-62.85c.53-28.64.8-57.28.8-99.45s-.27-70.81-.8-99.45h62.85c-.26,18.83-.53,44.29-.53,67.1,1.59.26,3.45.26,5.31.26h5.04c-.27-23.07-.27-48.8-.54-67.36H265.15Z"/><path d="M380.24,299.46c-.27,7.43-.27,19.36-.27,29.7,0,11.41,0,23.87.27,31.56-15.39-.26-31.56-.53-44.56-.53v9.55c14.85,0,30.5-.27,42.96-1.06-.26,12.73-.26,37.92-.26,52.51-11.93-.8-28.11-1.06-42.7-1.06v9.81c13.26,0,30.5-.27,44.56-.53,0,8.75-.27,22.01-.27,34.21s.27,25.46.27,34.74h-106.61c.53-28.91.79-57.02.79-99.45s-.26-70.81-.79-99.45H380.24Z"/><path d="M495.32,367.09c.27-4.78.27-8.76.27-12.2,0-7.43-1.33-11.41-5.57-11.41-3.45,0-5.3,3.19-5.3,9.29,0,12.46,2.12,18.56,19.36,25.45,31.29,11.41,41.37,25.46,41.37,65.24s-15.39,57.82-61,57.82c-48.26,0-59.67-13.79-59.67-49.07,0-7.42.27-15.64.8-24.39,9.01.53,21.74,1.32,33.94,1.32,5.31,0,10.61,0,13.53-.26-.27,5.04-.27,9.28-.27,12.73,0,7.69,1.33,11.67,5.31,11.67,3.71,0,5.04-3.19,5.04-10.35,0-14.05-2.39-18.83-18.3-24.13-34.74-10.61-41.11-27.85-41.11-64.44,0-42.43,17.5-57.82,61-57.82,48.53,0,59.14,14.59,59.14,50.39,0,6.37-.27,13.53-.53,21.48-8.23-.79-21.75-1.32-32.09-1.32H495.32Z"/><path d="M622.08,369.21c0-14.06-1.32-18.57-4.77-18.57-3.98,0-5.84,3.45-5.84,43.5s1.6,44.02,6.1,44.02c3.45,0,4.78-6.9,4.78-18.83,0-5.83-.27-12.99-.53-20.15,9.54.26,19.36.26,29.17.26s20.42,0,30.5-.26c.26,8.48.53,16.44.53,30.23,0,57.28-19.36,71.6-67.1,71.6-51.45,0-66.3-22.81-66.3-107.93,0-79.56,18.04-96.27,67.63-96.27s66.03,10.61,66.03,62.32c0,13-.53,21.75-1.06,31.03-10.08-.27-20.42-.27-30.23-.27s-19.63,0-29.17.27C622.08,381.41,622.08,374.51,622.08,369.21Z"/><path d="M787.82,418.27c21.48,3.18,30.5,11.67,32.62,37.39,1.06,12.2,2.12,32.36,3.19,42.7h-52.25c-7.95,0-10.34-3.18-10.61-12.46-1.06-45.35-2.38-50.92-10.07-50.92h-1.59c.26,25.19,1.32,47.2,2.65,63.38h-62.85c.53-28.64.79-57.02.79-99.45s0-70.81-.79-99.45h78.23c36.86,0,54.63,10.34,54.63,57.55,0,42.43-9.02,55.96-33.95,59.67V418.27ZM748.31,347.46c0,15.65,0,31.56.27,46.94h3.71c7.16,0,9.01-4.51,9.01-24.4s-2.38-22.8-8.75-22.8L748.31,347.46Z"/><path d="M935,299.46c-.26,7.43-.26,19.36-.26,29.7,0,11.41,0,23.87.26,31.56-15.38-.26-31.56-.53-44.55-.53v9.55c14.85,0,30.5-.27,42.96-1.06-.27,12.73-.27,37.92-.27,52.51-11.93-.8-28.11-1.06-42.69-1.06v9.81c13.26,0,30.5-.27,44.55-.53,0,8.75-.26,22.01-.26,34.21s.26,25.46.26,34.74h-106.61c.53-28.91.8-57.02.8-99.45s-.27-70.81-.8-99.45H935Z"/><path d="M1049.3,299.46c-.27,7.43-.27,19.36-.27,29.7,0,11.41,0,23.87.27,31.56-15.38-.26-31.56-.53-44.55-.53v9.55c14.85,0,30.49-.27,42.96-1.06-.27,12.73-.27,37.92-.27,52.51-11.93-.8-28.11-1.06-42.69-1.06v9.81c13.26,0,30.49-.27,44.55-.53,0,8.75-.27,22.01-.27,34.21s.27,25.46.27,34.74h-106.61c.53-28.91.8-57.02.8-99.45s-.27-70.81-.8-99.45H1049.3Z"/><path d="M1191.71,299.46c-.27,10.34-.8,57.02-.8,99.19,0,44.55,0,74.78.8,99.71h-62.85c-3.45-14.06-6.1-25.99-9.29-38.45-3.71-14.59-6.63-30.77-9.28-46.68l-1.06.27c1.06,18.29,1.59,34.74,1.86,50.12.26,17.24.26,29.7.79,34.74h-54.89c.26-27.32.26-57.02.26-99.45s.27-71.07-.26-99.45h67.09c1.33,10.61,6.1,32.36,9.55,53.31,2.39,10.87,4.77,24.39,6.63,38.45h1.06c-.8-15.38-1.59-29.7-1.86-39.51,0-19.1-.53-36.6-1.32-52.25H1191.71Z"/></svg></h2>
+  <p class="sub">Proof I touch grass sometimes. More on <a class="ig" href="https://www.instagram.com/santypego/" target="_blank" rel="noopener">Instagram ↗</a></p>
+  <div class="vids" id="vids"><div class="vid" role="button" tabindex="0" data-v="1" aria-label="Enlarge mural clip 1"><video src="vid/mural1.mp4" poster="vid/mural1-poster.webp" muted loop autoplay playsinline preload="auto"></video><button class="snd" type="button" aria-pressed="false" aria-label="Sound"><svg class="on" viewBox="0 0 512 512" aria-hidden="true"><path d="M60 145h86l66-62c16-15 46-4 46 18v310c0 22-30 33-46 18l-66-62H60c-17 0-30-13-30-30V175c0-17 13-30 30-30z"/><path d="M318 205c20 28 20 74 0 102" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/><path d="M402 132c62 70 62 178 0 248" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/></svg><svg class="off" viewBox="0 0 512 512" aria-hidden="true"><path d="M40 140h80l170-118c14-10 34 0 34 18v432c0 18-20 28-34 18L120 372H40c-17 0-30-13-30-30V170c0-17 13-30 30-30z"/><path d="M380 210l90 90M470 210l-90 90" fill="none" stroke="currentColor" stroke-width="46" stroke-linecap="round"/></svg></button></div><div class="vid" role="button" tabindex="0" data-v="2" aria-label="Enlarge mural clip 2"><video src="vid/mural2.mp4" poster="vid/mural2-poster.webp" muted loop autoplay playsinline preload="auto"></video><button class="snd" type="button" aria-pressed="false" aria-label="Sound"><svg class="on" viewBox="0 0 512 512" aria-hidden="true"><path d="M60 145h86l66-62c16-15 46-4 46 18v310c0 22-30 33-46 18l-66-62H60c-17 0-30-13-30-30V175c0-17 13-30 30-30z"/><path d="M318 205c20 28 20 74 0 102" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/><path d="M402 132c62 70 62 178 0 248" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/></svg><svg class="off" viewBox="0 0 512 512" aria-hidden="true"><path d="M40 140h80l170-118c14-10 34 0 34 18v432c0 18-20 28-34 18L120 372H40c-17 0-30-13-30-30V170c0-17 13-30 30-30z"/><path d="M380 210l90 90M470 210l-90 90" fill="none" stroke="currentColor" stroke-width="46" stroke-linecap="round"/></svg></button></div><div class="vid" role="button" tabindex="0" data-v="3" aria-label="Enlarge mural clip 3"><video src="vid/mural3.mp4" poster="vid/mural3-poster.webp" muted loop autoplay playsinline preload="auto"></video><button class="snd" type="button" aria-pressed="false" aria-label="Sound"><svg class="on" viewBox="0 0 512 512" aria-hidden="true"><path d="M60 145h86l66-62c16-15 46-4 46 18v310c0 22-30 33-46 18l-66-62H60c-17 0-30-13-30-30V175c0-17 13-30 30-30z"/><path d="M318 205c20 28 20 74 0 102" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/><path d="M402 132c62 70 62 178 0 248" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/></svg><svg class="off" viewBox="0 0 512 512" aria-hidden="true"><path d="M40 140h80l170-118c14-10 34 0 34 18v432c0 18-20 28-34 18L120 372H40c-17 0-30-13-30-30V170c0-17 13-30 30-30z"/><path d="M380 210l90 90M470 210l-90 90" fill="none" stroke="currentColor" stroke-width="46" stroke-linecap="round"/></svg></button></div><div class="vid" role="button" tabindex="0" data-v="4" aria-label="Enlarge mural clip 4"><video src="vid/mural4.mp4" poster="vid/mural4-poster.webp" muted loop autoplay playsinline preload="auto"></video><button class="snd" type="button" aria-pressed="false" aria-label="Sound"><svg class="on" viewBox="0 0 512 512" aria-hidden="true"><path d="M60 145h86l66-62c16-15 46-4 46 18v310c0 22-30 33-46 18l-66-62H60c-17 0-30-13-30-30V175c0-17 13-30 30-30z"/><path d="M318 205c20 28 20 74 0 102" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/><path d="M402 132c62 70 62 178 0 248" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/></svg><svg class="off" viewBox="0 0 512 512" aria-hidden="true"><path d="M40 140h80l170-118c14-10 34 0 34 18v432c0 18-20 28-34 18L120 372H40c-17 0-30-13-30-30V170c0-17 13-30 30-30z"/><path d="M380 210l90 90M470 210l-90 90" fill="none" stroke="currentColor" stroke-width="46" stroke-linecap="round"/></svg></button></div><div class="vid" role="button" tabindex="0" data-v="5" aria-label="Enlarge mural clip 5"><video src="vid/mural5.mp4" poster="vid/mural5-poster.webp" muted loop autoplay playsinline preload="auto"></video><button class="snd" type="button" aria-pressed="false" aria-label="Sound"><svg class="on" viewBox="0 0 512 512" aria-hidden="true"><path d="M60 145h86l66-62c16-15 46-4 46 18v310c0 22-30 33-46 18l-66-62H60c-17 0-30-13-30-30V175c0-17 13-30 30-30z"/><path d="M318 205c20 28 20 74 0 102" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/><path d="M402 132c62 70 62 178 0 248" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/></svg><svg class="off" viewBox="0 0 512 512" aria-hidden="true"><path d="M40 140h80l170-118c14-10 34 0 34 18v432c0 18-20 28-34 18L120 372H40c-17 0-30-13-30-30V170c0-17 13-30 30-30z"/><path d="M380 210l90 90M470 210l-90 90" fill="none" stroke="currentColor" stroke-width="46" stroke-linecap="round"/></svg></button></div></div>
+ </div>
+</section>
+
+<section class="contact band" id="contact">
+ <div class="wrap">
+  <h2 class="lwt" aria-label="Let's work together"><svg class="lwt-svg" viewBox="24 50 1174 494" aria-hidden="true" fill="currentColor"><path class="lp" d="M93.83,183.74c6.1,0,12.73-.26,19.36-.53-.26,11.4-.26,24.4-.26,37.13s0,27.31.26,39.51H27c.27-15.11.8-57.01.8-99.45s0-80.35-.8-99.45h67.63c-.27,14.06-.8,57.29-.8,98.39V183.74Z"/><path class="lp" d="M225.1,60.95c-.27,7.43-.27,19.36-.27,29.71,0,11.4,0,23.86.27,31.56-15.38-.27-31.56-.54-44.55-.54v9.55c14.85,0,30.49-.26,42.96-1.06-.27,12.73-.27,37.92-.27,52.51-11.93-.8-28.11-1.06-42.69-1.06v9.81c13.26,0,30.49-.26,44.55-.53,0,8.75-.27,22.01-.27,34.21s.27,25.46.27,34.74h-106.61c.53-28.9.8-57.01.8-99.45s-.27-70.8-.8-99.45H225.1Z"/><path class="lp" d="M331.71,60.95c-.27,9.55-.27,24.4-.27,37.93s0,28.64.27,39.25l-16.45-.27c.27,56.22.53,109.53.8,122.26-9.02-.8-24.13-.8-35.01-.8s-25.99,0-35.53.8c.79-12.73,1.06-66.04,1.32-122.26l-16.7.27c.26-10.61.26-26.26.26-39.25s0-28.38-.26-37.93H331.71Z"/><path class="lp" d="M340.19,60.95c6.1.27,17.23.54,28.64.54,8.48,0,23.34-.27,32.62-.54-3.72,19.63-14.85,82.48-17.24,98.13-13.53-1.06-37.39-3.18-50.12-3.72,2.38-19.09,6.1-78.23,6.1-94.41h0Z"/><path class="lp" d="M471.72,128.58c.27-4.77.27-8.75.27-12.2,0-7.42-1.33-11.4-5.57-11.4-3.45,0-5.3,3.18-5.3,9.28,0,12.46,2.12,18.56,19.36,25.46,31.29,11.4,41.37,25.46,41.37,65.24s-15.38,57.81-61,57.81c-48.26,0-59.67-13.79-59.67-49.06,0-7.43.27-15.65.8-24.4,9.01.53,21.74,1.33,33.94,1.33,5.31,0,10.61,0,13.53-.27-.27,5.04-.27,9.28-.27,12.73,0,7.69,1.33,11.67,5.31,11.67,3.71,0,5.04-3.18,5.04-10.34,0-14.06-2.39-18.83-18.3-24.14-34.74-10.6-41.11-27.84-41.11-64.44,0-42.43,17.5-57.81,61-57.81,48.53,0,59.14,14.58,59.14,50.39,0,6.36-.27,13.52-.54,21.48-8.22-.8-21.74-1.33-32.08-1.33H471.72Z"/><path class="lp" d="M749.91,60.95c-5.84,50.66-16.45,176.63-18.04,198.9-8.22,0-20.68-.53-34.74-.53-20.15,0-31.82.27-36.6.53-.79-9.54-1.32-32.62-2.65-58.87-.79-17.77-1.32-39.52-1.85-59.14h-1.06c-.8,19.62-1.6,41.64-2.92,59.4-1.59,26.26-2.65,49.86-3.45,58.61-7.42.27-20.15-.53-34.74-.53-18.3,0-28.91.27-33.68.53-1.86-25.46-12.46-148.24-18.56-198.9h62.32c0,13,0,55.43,1.85,88.05.27,10.61,1.06,25.46,1.86,38.19h1.06c.53-13,1.06-27.32,1.59-38.45,2.65-32.89,5.31-74.26,5.31-87.79,7.69,0,21.74.54,29.96.54s22.81-.54,30.5-.54c-.26,11.41.27,54.9,1.86,88.05.53,10.61,1.06,25.46,1.59,38.19h1.32c.53-13,1.33-27.32,2.13-38.45,2.12-32.89,3.97-73.73,3.97-87.79H749.91Z"/><path class="lp" d="M816.2,262.5c-51.98,0-69.21-24.66-69.21-107.67s21.21-96.53,69.48-96.53,70.28,16.98,70.28,96.53S868.71,262.5,816.2,262.5ZM822.83,153.77c0-37.12-1.32-40.84-6.36-40.84s-6.37,3.72-6.37,40.84c0,41.64,1.33,45.88,6.37,45.88S822.83,195.41,822.83,153.77Z"/><path class="lp" d="M991.49,179.76c21.48,3.19,30.5,11.67,32.62,37.4,1.06,12.2,2.12,32.35,3.18,42.69h-52.24c-7.96,0-10.34-3.18-10.61-12.46-1.06-45.35-2.39-50.92-10.08-50.92h-1.59c.27,25.19,1.33,47.21,2.65,63.38h-62.85c.53-28.64.8-57.01.8-99.45s0-70.8-.8-99.45h78.24c36.86,0,54.63,10.35,54.63,57.55,0,42.43-9.02,55.96-33.95,59.67V179.76ZM951.98,108.96c0,15.64,0,31.55.26,46.94h3.71c7.17,0,9.02-4.51,9.02-24.4s-2.38-22.81-8.75-22.81L951.98,108.96Z"/><path class="lp" d="M1134.96,165.18c25.45,1.59,30.49,14.58,31.82,32.35,2.12,28.38,3.18,51.71,5.04,62.32h-56.22c-6.37,0-9.02-2.12-9.29-8.75-1.06-25.99-2.65-53.57-7.69-68.15h-2.91c0,28.64.26,54.36.53,76.9h-64.18c.53-28.64.79-57.01.79-99.45s-.26-71.07-.79-99.45h64.18c-.53,24.14-.53,54.1-.53,84.34h1.85c2.12-8.49,4.51-17.51,5.57-24.67,3.98-31.55,5.57-48.26,6.37-59.67h62.85c-8.49,35.54-6.9,101.31-37.39,102.9V165.18Z"/><path class="lp" d="M125.92,315.18c-.26,9.55-.26,24.4-.26,37.93s0,28.64.26,39.25l-16.44-.27c.26,56.22.53,109.53.79,122.26-9.01-.8-24.13-.8-35-.8s-25.99,0-35.54.8c.8-12.73,1.06-66.04,1.33-122.26l-16.71.27c.27-10.61.27-26.26.27-39.25s0-28.38-.27-37.93H125.92Z"/><path class="lp" d="M198.31,516.73c-51.97,0-69.21-24.66-69.21-107.67s21.21-96.53,69.48-96.53,70.28,16.97,70.28,96.53S250.82,516.73,198.31,516.73ZM204.95,408c0-37.12-1.33-40.84-6.37-40.84s-6.36,3.72-6.36,40.84c0,41.64,1.32,45.88,6.36,45.88S204.95,449.64,204.95,408Z"/><path class="lp" d="M341.78,516.73c-50.92,0-69.75-18.82-69.75-105.01s19.36-99.19,70.55-99.19,66.29,12.73,66.29,61.26c0,5.57-.26,11.41-.53,17.51-9.28-.27-20.15-.27-32.35-.27-11.4,0-21.75,0-29.7.27.26-4.78.26-9.55.26-13,0-12.46-.79-16.18-4.77-16.18-6.1,0-7.43,9.55-7.43,50.39s1.86,48.53,9.29,48.53c4.77,0,7.16-3.18,7.95-14.85-2.91,0-5.83,0-8.48.27.26-5.57.26-19.89.26-26.26,0-7.42,0-14.85-.26-19.89,10.34.53,21.21.53,29.17.53,9.81,0,23.07,0,36.33-.53C410.73,492.07,401.45,516.73,341.78,516.73Z"/><path class="lp" d="M522.11,315.18c-.27,7.43-.27,19.36-.27,29.71,0,11.4,0,23.86.27,31.55-15.38-.26-31.56-.53-44.56-.53v9.55c14.86,0,30.5-.26,42.97-1.06-.27,12.73-.27,37.92-.27,52.51-11.93-.8-28.11-1.06-42.7-1.06v9.81c13.27,0,30.5-.26,44.56-.53,0,8.75-.27,22.01-.27,34.21s.27,25.46.27,34.74h-106.61c.53-28.9.79-57.02.79-99.45s-.26-70.8-.79-99.45H522.11Z"/><path class="lp" d="M628.72,315.18c-.27,9.55-.27,24.4-.27,37.93s0,28.64.27,39.25l-16.45-.27c.27,56.22.53,109.53.8,122.26-9.02-.8-24.14-.8-35.01-.8s-25.99,0-35.53.8c.79-12.73,1.06-66.04,1.32-122.26l-16.71.27c.27-10.61.27-26.26.27-39.25s0-28.38-.27-37.93H628.72Z"/><path class="lp" d="M769.53,315.18c-.27,28.65-.53,57.29-.53,99.45s.26,70.55.53,99.45h-62.85c.26-18.83.26-44.02.53-67.09h-10.35c0,23.07.27,48.26.53,67.09h-62.85c.53-28.64.8-57.28.8-99.45s-.27-70.8-.8-99.45h62.85c-.26,18.83-.53,44.29-.53,67.1,1.6.26,3.45.26,5.31.26h5.04c-.27-23.07-.27-48.79-.53-67.36H769.53Z"/><path class="lp" d="M884.62,315.18c-.27,7.43-.27,19.36-.27,29.71,0,11.4,0,23.86.27,31.55-15.38-.26-31.56-.53-44.56-.53v9.55c14.86,0,30.5-.26,42.97-1.06-.27,12.73-.27,37.92-.27,52.51-11.93-.8-28.11-1.06-42.7-1.06v9.81c13.26,0,30.5-.26,44.56-.53,0,8.75-.27,22.01-.27,34.21s.27,25.46.27,34.74h-106.61c.53-28.9.79-57.02.79-99.45s-.26-70.8-.79-99.45H884.62Z"/><path class="lp" d="M991.22,433.99c21.48,3.19,30.5,11.67,32.62,37.4,1.06,12.19,2.12,32.35,3.19,42.69h-52.25c-7.95,0-10.34-3.18-10.61-12.46-1.06-45.35-2.38-50.92-10.07-50.92h-1.59c.26,25.19,1.32,47.21,2.65,63.38h-62.86c.54-28.64.8-57.02.8-99.45s0-70.8-.8-99.45h78.24c36.86,0,54.63,10.35,54.63,57.55,0,42.43-9.02,55.96-33.95,59.67V433.99ZM951.71,363.18c0,15.65,0,31.56.26,46.94h3.72c7.16,0,9.01-4.5,9.01-24.39s-2.38-22.81-8.75-22.81L951.71,363.18Z"/><g class="lsmile"><path d="M1121.96,374.85c0,26.79-8.76,38.46-27.32,38.46s-26.78-11.67-26.78-38.46,8.22-38.45,26.78-38.45S1121.96,348.07,1121.96,374.85ZM1121.96,477.75c0,27.05-8.76,38.98-27.32,38.98s-26.78-11.93-26.78-38.98,8.22-38.45,26.78-38.45S1121.96,450.7,1121.96,477.75Z"/><path d="M1121.95,297.68c18.03-1.86,41.64-5.04,53.04-7.16,11.4,24.93,22.01,70.54,22.01,123.58s-10.34,99.98-22.01,126.77c-14.06-2.39-35.27-4.51-54.9-6.1,10.08-28.91,16.71-74.52,16.71-120.67S1130.17,326.32,1121.95,297.68Z"/></g></svg></h2>
+  <div class="cgrid">
+   <div>
+    <p class="q">Got a project in mind? Let's talk.</p>
+    <ul class="ways">
+     <li><a href="mailto:sabm94@gmail.com?subject=Let's%20work%20together">Email <small>sabm94@gmail.com</small></a></li>
+     <li><a href="https://www.linkedin.com/in/santiagobarboza/" target="_blank" rel="noopener">LinkedIn <small>/in/santiagobarboza ↗</small></a></li>
+     <li><a href="https://www.instagram.com/santypego/" target="_blank" rel="noopener">Instagram <small>@santypego ↗</small></a></li>
+     <li><a href="https://www.behance.net/santypego" target="_blank" rel="noopener">Behance <small>/santypego ↗</small></a></li>
+    </ul>
+   </div>
+   <div class="dl">
+    <h3>Portfolio &amp; Resume</h3>
+    <p>Portfolio: 18 pages, about 21 MB. Resume: 1 page.</p>
+    <div class="dlrow"><button class="btn dl-go" type="button" id="dlBtn" data-file="Santiago-Barboza-Portfolio.pdf">Download Portfolio ↓</button><button class="btn dl-go alt2" type="button" data-file="Santiago-Barboza-Resume.pdf">Download Resume ↓</button></div>
+    <div class="bar" id="bar"><b></b></div>
+    <p class="st" id="st" role="status"></p>
+    <p class="alt" id="alt">Or open the <a href="Santiago-Barboza-Portfolio.pdf" target="_blank" rel="noopener">portfolio</a> or the <a href="Santiago-Barboza-Resume.pdf" target="_blank" rel="noopener">resume</a> in a new tab.</p>
+   </div>
+  </div>
+ </div>
+</section>
+<div class="badge" id="badge"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 170.08 170.08">
+  
+  <defs>
+    <style>
+      .st0, .st1, .st2, .st3 {
+        fill: #ff8500;
+      }
+
+      .st4 {
+        font-family: 'Akzidenz-Grotesk BQ Extended', Archivo, sans-serif; font-stretch: 125%; font-variation-settings: 'wdth' 125;
+        font-size: 10.89px;
+        font-weight: 700;
+      }
+
+      .st5 {
+        mix-blend-mode: soft-light;
+      }
+
+      .st5, .st6, .st7 {
+        fill: #bc5e00;
+      }
+
+      .st8 {
+        fill: #fff;
+      }
+
+      .st9 {
+        stroke-width: 2.09px;
+      }
+
+      .st9, .st6, .st1, .st10, .st2, .st3 {
+        stroke: #000;
+        stroke-miterlimit: 10;
+      }
+
+      .st9, .st10 {
+        fill: none;
+      }
+
+      .st6, .st10 {
+        stroke-width: 3.18px;
+      }
+
+      .st11 {
+        isolation: isolate;
+      }
+
+      .st1 {
+        stroke-width: 3.13px;
+      }
+
+      .st2 {
+        stroke-width: 1.04px;
+      }
+
+      .st3 {
+        stroke-width: 2.62px;
+      }
+    </style>
+    <path id="bpath" d="M139.82,45.16c22.02,30.26,15.35,72.64-14.91,94.66-30.25,22.02-72.63,15.35-94.65-14.91-22.02-30.25-15.35-72.63,14.9-94.65C75.42,8.24,117.8,14.91,139.82,45.16Z"/>
+  </defs>
+  <g class="st11">
+    <g id="Layer_1">
+      <circle class="st8" cx="85.04" cy="85.04" r="81.72"/>
+<g class="ring">
+      <text>
+        <textPath startOffset="0" href="#bpath" id="btext"><tspan class="st4"><tspan x="0" y="0">@SANTYPEGO ILLUSTRATION AND GOOD SHIT SINCE 1994 | BCN.</tspan></tspan>
+        </textPath></text></g>
+      <g>
+        <circle cx="76.48" cy="29.44" r="5"/>
+        <g>
+          <path class="st7" d="M33.62,97.72c-6.98,4.41-10.08,13.29-6.96,21.26,3.54,9.05,13.75,13.51,22.79,9.97,3.49-1.36,6.3-3.72,8.23-6.62"/>
+          <path d="M33.62,97.72c-10.41,8.4-8.68,25,3.89,29.93,6.98,2.88,15.32.42,20.17-5.32-3.63,7.56-13.4,11.02-21.21,8.15C21.8,125.51,19.5,104.75,33.62,97.72H33.62Z"/>
+        </g>
+        <path class="st6" d="M83.77,28.9c-29.59,0-53.64,23.71-54.2,53.17,28.91-14.75,77.91-18.69,105.6-16.24C127.95,44.36,107.67,28.9,83.77,28.9ZM48.8,66.41c-1.23-4.98,1.81-10.01,6.79-11.24,4.98-1.23,10.01,1.81,11.24,6.79L48.8,66.41Z"/>
+        <path class="st3" d="M137.99,83.12c0,29.95-24.27,54.24-54.22,54.24s-54.22-24.29-54.22-54.24c0-.35,0-.7.02-1.05,28.91-14.75,77.91-18.69,105.6-16.24,1.73,5.12,2.71,10.58,2.81,16.25C137.99,82.42,137.99,82.78,137.99,83.12Z"/>
+        <g>
+          <path class="st0" d="M131.61,84.81c8.11,1.57,14.23,8.71,14.23,17.27,0,9.72-7.88,17.59-17.59,17.59-3.75,0-7.22-1.17-10.08-3.17"/>
+          <path d="M131.61,84.81c11.66,1.04,18.67,14.05,14.04,24.65-4.41,10.66-18.62,14.75-27.48,7.04,6.58,3.76,15.38,3.05,20.9-2.19C149.15,105.06,144.61,88.63,131.61,84.81H131.61Z"/>
+        </g>
+        <path d="M138.76,80.89c-.1-5.68-1.09-11.14-2.81-16.26C158.52,66.62,166.93,72.84,138.76,80.89Z"/>
+        <path class="st10" d="M29.57,82.07s0,.01-.02.01"/>
+        <path class="st0" d="M65.88,61.83l-16.16,3.99c-1.1-4.47,1.62-8.98,6.09-10.08C60.27,54.64,64.78,57.36,65.88,61.83Z"/>
+        <path class="st9" d="M55.59,55.17s1.86-20.81,20.58-25.73"/>
+        <path class="st9" d="M66.83,61.96s34.58-7.09,65.48-3.03"/>
+        <line class="st9" x1="104.89" y1="57.78" x2="113.29" y2="37.64"/>
+        <path class="st9" d="M48.8,66.41c-13.2,3.99-18.32,6.68-18.32,6.68"/>
+        <ellipse cx="82.36" cy="54.12" rx="1.64" ry="2.09"/>
+        <ellipse cx="34.55" cy="64.63" rx="1.64" ry="2.09"/>
+        <ellipse cx="90.22" cy="53.08" rx="1.64" ry="2.09"/>
+        <path class="st1" d="M93.3,99.45l-28.24,41.49c-1.53,2.26-5.05,1.37-5.32-1.35l-4.91-49.56-24.35,3.12"/>
+        <line class="st1" x1="63.77" y1="88.78" x2="99.19" y2="84.44"/>
+        <g>
+          <line class="st0" x1="53.91" y1="83.13" x2="24.86" y2="88.23"/>
+          <polygon points="54.36 85.7 24.86 88.23 53.45 80.56 54.36 85.7 54.36 85.7"/>
+        </g>
+        <g>
+          <line class="st0" x1="61.89" y1="74.52" x2="97.54" y2="70.57"/>
+          <polygon points="61.6 71.92 97.54 70.57 62.18 77.11 61.6 71.92 61.6 71.92"/>
+        </g>
+        <circle class="st0" cx="94.93" cy="83.13" r="2.72"/>
+        <circle class="st0" cx="49.57" cy="88.78" r="2.72"/>
+        <path d="M119.39,99.12c0,5.36-4.34,9.7-9.7,9.7s-9.71-4.34-9.71-9.7"/>
+        <path d="M90.33,106.59c-2.32-1.63-2.88-4.84-1.24-7.15s4.83-2.88,7.15-1.25"/>
+        <path d="M84.81,100.96c.04-6.26,5.4-9.54,11.07-7,.65.35,1.31.66,1.94,1.03-.72-.15-1.41-.36-2.1-.54C90.03,93,86.37,95.37,84.81,100.96H84.81Z"/>
+        <rect class="st0" x="110.38" y="96.81" width="5.98" height="5.12" rx=".6" ry=".6"/>
+        <line class="st2" x1="137.53" y1="93.68" x2="126.95" y2="114.27"/>
+        <line class="st2" x1="129.24" y1="97.46" x2="132.61" y2="103.24"/>
+        <line class="st2" x1="31.49" y1="116.13" x2="42.49" y2="118.28"/>
+        <circle cx="131.47" cy="70.93" r="2.23"/>
+        <circle cx="126.1" cy="74.52" r="2.23"/>
+        <circle cx="132.61" cy="78.18" r="2.23"/>
+        <circle cx="127.51" cy="82.64" r="2.23"/>
+        <circle cx="124.26" cy="66.86" r="2.23"/>
+      </g>
+      <rect class="st5" x="98.57" y="94.76" width="14.89" height="2.7" rx="1.35" ry="1.35"/>
+      <rect class="st5" x="114.91" y="94.76" width="4.48" height="2.7" rx="1.35" ry="1.35"/>
+      <rect class="st5" x="111.5" y="109.91" width="4.86" height="5.58" rx="2.43" ry="2.43"/>
+    </g>
+  </g>
+</svg></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Illustration viewer" aria-hidden="true">
+ <div class="lb-top"><span class="lb-count" id="lbCount"></span><button type="button" id="lbClose" aria-label="Close">✕</button></div>
+ <div class="lb-stage"><img id="lbImg" alt="Full illustration by Santiago Barboza"></div>
+ <div class="lb-bot"><button type="button" id="lbPrev" aria-label="Previous illustration">←</button><button type="button" id="lbNext" aria-label="Next illustration">→</button></div>
+</div>
+<div class="lb" id="vlb" role="dialog" aria-modal="true" aria-label="Mural clip viewer" aria-hidden="true">
+ <div class="lb-top"><span class="lb-count" id="vlbCount"></span><button type="button" id="vlbClose" aria-label="Close">✕</button></div>
+ <div class="lb-stage"><video id="vlbV" loop playsinline></video></div>
+ <div class="lb-bot"><button type="button" id="vlbPrev" aria-label="Previous clip">←</button><button class="snd" type="button" id="vlbSnd" aria-pressed="true" aria-label="Sound"><svg class="on" viewBox="0 0 512 512" aria-hidden="true"><path d="M60 145h86l66-62c16-15 46-4 46 18v310c0 22-30 33-46 18l-66-62H60c-17 0-30-13-30-30V175c0-17 13-30 30-30z"/><path d="M318 205c20 28 20 74 0 102" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/><path d="M402 132c62 70 62 178 0 248" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/></svg><svg class="off" viewBox="0 0 512 512" aria-hidden="true"><path d="M40 140h80l170-118c14-10 34 0 34 18v432c0 18-20 28-34 18L120 372H40c-17 0-30-13-30-30V170c0-17 13-30 30-30z"/><path d="M380 210l90 90M470 210l-90 90" fill="none" stroke="currentColor" stroke-width="46" stroke-linecap="round"/></svg></button><button type="button" id="vlbNext" aria-label="Next clip">→</button></div>
+</div>
+<footer><div class="wrap"><span>© 2026 Santiago Barboza</span><span>Barcelona, Spain</span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* hero word */
+
+
+
+/* marquees */
+{const m1=$('#m1');const one=m1.innerHTML;m1.innerHTML=one.repeat(4);}
+
+/* illustration wall, rows drift back and forth */
+const ART=['lo-que-cobres','pink-dancer','smoke-break','idk','we-on-a-mission','forget-your-troubles','keep-moving','basics','teikirisi','forest-guy','gloria-eterna','bird'];
+const row=a=>a.map(n=>`<button class="tile" type="button" data-art="${n}" aria-label="View full illustration"><img src="img/art/${n}-crop.webp" alt=""></button>`).join('');
+$('#t1').innerHTML=row(ART.slice(0,6)).repeat(3);
+$('#t2').innerHTML=row(ART.slice(6)).repeat(3);
+
+/* rows: drag sideways to scrub, then the loop continues from there */
+document.querySelectorAll('.track').forEach(t=>{
+ const dur=t.classList.contains('b')?82:70,rev=t.classList.contains('b');
+ let x0=0,start=0,x=0,down=false,moved=false;
+ const S=()=>t.scrollWidth/3;
+ const wrap=v=>{const w=S();return ((v%w)-w)%w};
+ t.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return;down=true;moved=false;x0=e.clientX;
+  start=new DOMMatrix(getComputedStyle(t).transform).m41;x=start;
+ });
+ addEventListener('pointermove',e=>{
+  if(!down)return;const dx=e.clientX-x0;
+  if(!moved&&Math.abs(dx)>6){moved=true;t.classList.add('dragging');t.style.animation='none';try{t.setPointerCapture(e.pointerId)}catch(_){}}
+  if(moved){x=wrap(start+dx);t.style.transform=`translateX(${x}px)`}
+ },{passive:true});
+ const end=()=>{
+  if(!down)return;down=false;
+  if(!moved)return;
+  const p=-x/S(),prog=rev?1-p:p;
+  t.classList.remove('dragging');t.style.transform='';t.style.animation='';
+  t.style.animationDelay=`-${(prog*dur).toFixed(2)}s`;
+ };
+ addEventListener('pointerup',end);addEventListener('pointercancel',end);
+ t.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+});
+
+/* lightbox: full illustrations */
+const LB=[...ART.map(n=>({n,src:`img/art/${n}.webp`})),{n:'but-i-say-no',src:'img/art/but-i-say-no.webp'},{n:'poster-2025',src:'img/poster-2025.webp'},{n:'poster-2026',src:'img/poster-2026.webp'}];
+const lb=$('#lb'),lbImg=$('#lbImg');let li=0,lastFocus=null;
+const show=i=>{li=(i+LB.length)%LB.length;lbImg.classList.remove('ready');const im=new Image();im.onload=()=>{lbImg.src=im.src;requestAnimationFrame(()=>lbImg.classList.add('ready'))};im.src=LB[li].src;$('#lbCount').textContent=`${li+1} / ${LB.length}`};
+const openLb=n=>{lastFocus=document.activeElement;show(Math.max(0,LB.findIndex(a=>a.n===n)));lb.classList.add('on');lb.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';$('#lbClose').focus()};
+const closeLb=()=>{lb.classList.remove('on');lb.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';lastFocus&&lastFocus.focus&&lastFocus.focus()};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-art]');if(t&&!lb.contains(t))openLb(t.dataset.art)});
+document.querySelectorAll('.post').forEach(p=>p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(p.dataset.art)}}));
+$('#lbClose').onclick=closeLb;$('#lbPrev').onclick=()=>show(li-1);$('#lbNext').onclick=()=>show(li+1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-stage'))closeLb()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')show(li+1);if(e.key==='ArrowLeft')show(li-1)});
+let sx=null;lb.addEventListener('pointerdown',e=>{sx=e.clientX});lb.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>50)show(li+(d<0?1:-1))});
+
+/* projects */
+const P=[
+ {g:'Branding',img:'forastero',t:'Forastero',k:'Brand identity',d:'Brand identity for a Tapas Bar located in Buenos Aires, Argentina. 2026<br><br>Illustration set with lettering logo, original artwork made by Santiago Barboza.'},
+ {g:'Branding',img:'ardila',t:'Ardila Computers',k:'Logo design',d:'Logo design for Ardila Computers, a repair shop built on friendly service and fast fixes. Madrid, Spain.',u:'https://www.behance.net/gallery/257764301/Ardila-Computers-Branding'},
+ {g:'Lettering',img:'lettering-1',t:'Lettering',k:'Lettering design',d:'Some other projects involved <strong>lettering design</strong>, from title design up to hand-drawn flyers, to help build a personality around different clients.'},
+ {g:'Lettering',img:'lettering-2',t:'Lettering',k:'Lettering design',d:'*“Máscaras” and “Simulacro” artworks are original paintings from Venezuelan artist Ramsés Antolines.'},
+ {g:'Flyers',img:'wax-1',t:"Wax N' Dance",k:'Flyers',d:'',u:'https://www.behance.net/gallery/247221981/Wax-N-Dance-Visual-Identity-Event-Design'},
+ {g:'Flyers',img:'wax-2',t:"Wax N' Dance",k:'Flyers',d:'',u:'https://www.behance.net/gallery/247221981/Wax-N-Dance-Visual-Identity-Event-Design'},
+ {g:'Social Media',img:'ffa-1',t:'FutureFirst Advisors',k:'Social Media',d:'Social media system for a financial advisory firm.<br><strong>60+ assets.</strong> Premium enough for finance, bold enough for a younger audience.<br><br>One blue palette, condensed type and editorial layouts, scaled across announcements, milestones, internal comms and carousels.',u:'https://www.behance.net/gallery/246760965/Social-Media-Set-FFA'},
+ {g:'Social Media',img:'ffa-2',t:'FutureFirst Advisors',k:'Social Media',d:'',u:'https://www.behance.net/gallery/246760965/Social-Media-Set-FFA'},
+ {g:'Icon Design',img:'fori-set',t:'Fori',k:'Icon Design',d:'',u:'https://www.behance.net/gallery/234328689/Fori-Icon-Set'}];
+const groups=['All',...new Set(P.map(p=>p.g))];
+const gal=$('#gal'),vtag=$('#vtag');
+gal.innerHTML=P.map(p=>`<img src="img/${p.img}.webp" alt="${p.t} project page" draggable="false">`).join('');
+$('#chips').innerHTML=groups.map(g=>`<button class="chip" type="button" aria-pressed="${g==='All'}">${g}</button>`).join('');
+const idx=()=>Math.round(gal.scrollTop/(gal.clientHeight||1));
+const go=n=>{const i=Math.max(0,Math.min(P.length-1,n));gal.scrollTo({top:i*gal.clientHeight,behavior:reduce?'auto':'smooth'})};
+let shown=-1;
+const tag=i=>{const p=P[i];return `<span class="nm">${p.t}</span>${p.u?`<a href="${p.u}" target="_blank" rel="noopener">View on Behance ↗</a>`:''}`};
+const upd=()=>{
+ const i=Math.max(0,Math.min(P.length-1,idx()));
+ $('#count').textContent=`${i+1} / ${P.length}`;
+ const max=gal.scrollHeight-gal.clientHeight,f=max>0?gal.scrollTop/max:0,h=100/P.length;
+ $('#railb').style.height=h+'%';$('#railb').style.top=(f*(100-h))+'%';
+ document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.textContent===P[i].g));
+ if(i!==shown){
+  if(shown<0||reduce){vtag.innerHTML=tag(i)}
+  else{vtag.classList.add('swap');setTimeout(()=>{vtag.innerHTML=tag(i);vtag.classList.remove('swap')},200)}
+  shown=i;
+ }
+};
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const g=b.textContent;go(g==='All'?0:P.findIndex(p=>p.g===g))});
+$('#prev').onclick=()=>go(idx()-1);$('#next').onclick=()=>go(idx()+1);
+gal.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+addEventListener('resize',()=>requestAnimationFrame(upd));
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();go(idx()+1)}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();go(idx()-1)}});
+upd();
+
+/* contact title letters */
+
+
+/* murals: clips loop forever; icon toggles sound; click enlarges */
+{
+ const vs=[...document.querySelectorAll('.vid')];
+ const play=v=>{const p=v.play();p&&p.catch(()=>{})};
+ if(!reduce)vs.forEach(t=>play(t.querySelector('video')));
+ else vs.forEach(t=>t.querySelector('video').removeAttribute('autoplay'));
+ const setSnd=(btn,on)=>{btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',on?'Mute':'Turn sound on')};
+ const muteAll=()=>vs.forEach(t=>{t.querySelector('video').muted=true;setSnd(t.querySelector('.snd'),false)});
+ vs.forEach(t=>setSnd(t.querySelector('.snd'),false));
+ vs.forEach(t=>{
+  const v=t.querySelector('video'),btn=t.querySelector('.snd');
+  btn.addEventListener('click',e=>{e.stopPropagation();const on=v.muted;muteAll();if(on){v.muted=false;play(v);setSnd(btn,true)}});
+  t.addEventListener('click',()=>openV(+t.dataset.v-1));
+  t.addEventListener('keydown',e=>{if(e.target===t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openV(+t.dataset.v-1)}});
+ });
+ const vlb=$('#vlb'),vv=$('#vlbV'),vsnd=$('#vlbSnd');let vi=0,vlast=null;
+ const showV=i=>{vi=(i+vs.length)%vs.length;vv.src=`vid/mural${vi+1}.mp4`;vv.poster=`vid/mural${vi+1}-poster.webp`;vv.muted=vsnd.getAttribute('aria-pressed')!=='true';play(vv);$('#vlbCount').textContent=`${vi+1} / ${vs.length}`};
+ function openV(i){vlast=document.activeElement;muteAll();setSnd(vsnd,true);showV(i);vlb.classList.add('on');vlb.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';$('#vlbClose').focus()}
+ const closeV=()=>{vv.pause();vv.removeAttribute('src');vv.load();vlb.classList.remove('on');vlb.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';vlast&&vlast.focus&&vlast.focus()};
+ vsnd.addEventListener('click',()=>{const on=vv.muted;vv.muted=!on;setSnd(vsnd,on)});
+ $('#vlbClose').onclick=closeV;$('#vlbPrev').onclick=()=>showV(vi-1);$('#vlbNext').onclick=()=>showV(vi+1);
+ vlb.addEventListener('click',e=>{if(e.target===vlb||e.target.classList.contains('lb-stage'))closeV()});
+ addEventListener('keydown',e=>{if(!vlb.classList.contains('on'))return;if(e.key==='Escape')closeV();if(e.key==='ArrowRight')showV(vi+1);if(e.key==='ArrowLeft')showV(vi-1)});
+}
+
+/* portrait: builds in stages (body, head, cap, face) and then smiles */
+{
+ const pt=$('.nport');
+ if(pt&&!reduce&&'IntersectionObserver' in window){
+  const kids=[...pt.children].filter(k=>k.tagName.toLowerCase()!=='style');
+  const plan={body:[[1,0],[2,.06],[3,.12],[68,.45]],
+   head:[[8,.3],[13,.3],[6,.36],[9,.36],[7,.44],[11,.44],[10,.48],[15,.48],[14,.52]],
+   cap:[[12,.72],[4,.78],[5,.78],[16,.78],[18,.86],[17,.94]],
+   face:[[19,1.12],[26,1.12],[25,1.2],[27,1.2],[50,1.26],[51,1.26],[60,1.32],[21,1.38],[22,1.42],[23,1.48],[24,1.52]],
+   mouth:[[20,1.5],[28,1.5]]};
+  Object.entries(plan).forEach(([k,list])=>list.forEach(([i,d])=>{const el=kids[i];if(el){el.dataset.k=k;el.style.setProperty('--d',d+'s')}}));
+  pt.classList.add('build');
+  const pio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){pio.disconnect();requestAnimationFrame(()=>pt.classList.add('in'))}},{threshold:.35});
+  pio.observe(pt);
+ }
+}
+
+/* skill pills: jump to the matching section, and to the right page of the project strip */
+document.querySelectorAll('.skills a[data-cat]').forEach(a=>a.addEventListener('click',()=>{
+ const cat=a.dataset.cat;
+ setTimeout(()=>{const chip=[...document.querySelectorAll('#chips .chip')].find(c=>c.textContent===cat);chip&&chip.click()},reduce?0:450);
+}));
+
+/* section titles rise in like the cover title when they scroll into view */
+{
+ const ts=[...document.querySelectorAll('.stitle')];
+ if(reduce||!('IntersectionObserver' in window))ts.forEach(t=>t.classList.add('in'));
+ else{const tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');tio.unobserve(e.target)}}),{threshold:.3});ts.forEach(t=>tio.observe(t))}
+}
+
+/* section titles: each one leans toward the cursor relative to itself, with eased follow */
+if(!reduce){
+ document.querySelectorAll('.stitle').forEach(h=>{
+  const el=h.querySelector('svg');const sec=h.closest('section')||h;
+  let cx=0,cy=0,tx=0,ty=0,raf=0;
+  const step=()=>{cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;
+   el.style.setProperty('--ry',`${cx*16}deg`);el.style.setProperty('--rx',`${-cy*12}deg`);
+   el.style.setProperty('--tx',`${cx*14}px`);el.style.setProperty('--ty',`${cy*10}px`);
+   raf=(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001)?requestAnimationFrame(step):0};
+  const kick=()=>{if(!raf)raf=requestAnimationFrame(step)};
+  sec.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();
+   tx=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(r.width*.75)));
+   ty=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height/2))/(r.height*1.5)));kick()},{passive:true});
+  sec.addEventListener('pointerleave',()=>{tx=0;ty=0;kick()});
+ });
+}
+
+/* touch devices: titles lean with the device tilt; if the browser gives no motion data, they lean with scroll instead */
+if(!reduce&&matchMedia('(hover: none) and (pointer: coarse)').matches){
+ const els=[$('.ttl img'),...document.querySelectorAll('.stitle svg:not(.nport)')].filter(Boolean);
+ const st=els.map(()=>({x:0,y:0,tx:0,ty:0}));
+ let tilt=null,base=null,raf=0;
+ const clamp=v=>Math.max(-1,Math.min(1,v));
+ const onOri=e=>{if(e.gamma==null)return;if(base===null)base=e.beta;tilt={x:clamp(e.gamma/25),y:clamp((e.beta-base)/25)};kick()};
+ addEventListener('deviceorientation',onOri,{passive:true});
+ const ask=()=>{const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==='function'){D.requestPermission().catch(()=>{})}removeEventListener('touchend',ask)};
+ addEventListener('touchend',ask,{passive:true});
+ const step=()=>{raf=0;let busy=false;const vh=innerHeight;
+  els.forEach((el,i)=>{const o=st[i];
+   if(tilt){o.tx=tilt.x;o.ty=tilt.y}
+   else{const r=el.getBoundingClientRect();const c=(r.top+r.height/2-vh/2)/(vh/2);o.tx=clamp(c*.35);o.ty=clamp(c)}
+   o.x+=(o.tx-o.x)*.12;o.y+=(o.ty-o.y)*.12;
+   if(Math.abs(o.tx-o.x)>.002||Math.abs(o.ty-o.y)>.002)busy=true;
+   el.style.setProperty('--ry',`${o.x*14}deg`);el.style.setProperty('--rx',`${-o.y*10}deg`);
+   el.style.setProperty('--tx',`${o.x*10}px`);el.style.setProperty('--ty',`${o.y*6}px`);
+  });
+  if(busy)kick()};
+ function kick(){if(!raf)raf=requestAnimationFrame(step)}
+ addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);kick();
+}
+
+/* pointer motion: title leans toward the cursor */
+if(!reduce){
+ const ttl=$('.ttl img');const tilts=[ttl];
+ addEventListener('pointermove',e=>{
+  const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+  tilts.forEach(t=>{t.style.setProperty('--ry',`${x*14}deg`);t.style.setProperty('--rx',`${-y*10}deg`);t.style.setProperty('--tx',`${x*18}px`);t.style.setProperty('--ty',`${y*12}px`)});
+ },{passive:true});
+}
+
+/* floating badge: drifts around, gets knocked away when the pointer hits it */
+{
+ const b=$('#badge');
+ const tp=b.querySelector('#btext'),bp=b.querySelector('#bpath');
+ const fit=()=>{try{const ts=tp.querySelector('.st4'),L=bp.getTotalLength();ts.style.fontSize='10.89px';const len=tp.parentNode.getComputedTextLength();if(len>0)ts.style.fontSize=(10.89*L*.965/len).toFixed(2)+'px'}catch(_){}};
+ fit();document.fonts&&document.fonts.ready.then(fit);
+ let W=innerWidth,H=innerHeight,S=b.offsetWidth;
+ let x=W-S-40,y=H*.55,vx=-.3,vy=-.22,rot=0,px=-1e4,py=-1e4;
+ const BASE=.35,MAX=4.5;
+ const place=()=>{b.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg)`};
+ addEventListener('resize',()=>{W=innerWidth;H=innerHeight;S=b.offsetWidth;x=Math.min(x,W-S);y=Math.min(y,H-S)});
+ addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY},{passive:true});
+ addEventListener('pointerleave',()=>{px=py=-1e4});
+ b.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;setTimeout(()=>{if(e.pointerType!=='mouse'){px=py=-1e4}},400)});
+ if(reduce){x=W-S-24;y=H-S-24;place()}
+ else{
+  const tick=()=>{
+   /* soft repulsion: the closer the pointer, the stronger the push, applied a little each frame */
+   const cx=x+S/2,cy=y+S/2,dx=cx-px,dy=cy-py,d=Math.hypot(dx,dy)||1,R=S/2+40;
+   if(d<R){const f=(1-d/R)**2*.9;vx+=dx/d*f;vy+=dy/d*f}
+   const sp=Math.hypot(vx,vy);
+   if(sp>MAX){vx*=MAX/sp;vy*=MAX/sp}
+   if(sp>BASE){vx*=.985;vy*=.985}else if(sp<BASE*.8){vx*=1.01;vy*=1.01}
+   x+=vx;y+=vy;
+   if(x<0){x=0;vx=Math.abs(vx)*.7}if(x>W-S){x=W-S;vx=-Math.abs(vx)*.7}
+   if(y<64){y=64;vy=Math.abs(vy)*.7}if(y>H-S){y=H-S;vy=-Math.abs(vy)*.7}
+   rot+=vx*.25;
+   place();requestAnimationFrame(tick)
+  };
+  requestAnimationFrame(tick);
+ }
+}
+
+/* download: portfolio and resume */
+const bar=$('#bar'),st=$('#st'),alt=$('#alt');
+const dlP=(window.claude&&window.claude.use)?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
+const cache={};let busy=false;
+const mb=n=>(n/1048576).toFixed(1)+' MB';
+async function getFile(f){
+ if(cache[f])return cache[f];
+ const r=await fetch(f);if(!r.ok)throw new Error('fetch');
+ const total=+r.headers.get('Content-Length')||0;const rd=r.body.getReader();const parts=[];let got=0;
+ bar.style.display='block';bar.firstElementChild.style.width='0';
+ for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;bar.firstElementChild.style.width=total?(got/total*100)+'%':'60%';st.textContent=`Loading ${mb(got)}${total?' of '+mb(total):''}…`}
+ bar.firstElementChild.style.width='100%';
+ return cache[f]=new Blob(parts,{type:'application/pdf'});
+}
+async function download(e){
+ const el=e.currentTarget;const f=el.dataset.file||'Santiago-Barboza-Portfolio.pdf';
+ if(!el.closest('.dl')){document.getElementById('contact').scrollIntoView({behavior:reduce?'auto':'smooth'})}
+ if(busy)return;busy=true;const btns=[...document.querySelectorAll('.dl .dl-go')];btns.forEach(x=>x.disabled=true);
+ try{
+  const dl=await dlP;
+  if(!dl){const l=document.createElement('a');l.href=f;l.download=f;document.body.appendChild(l);l.click();l.remove();st.textContent='Downloading…';return}
+  const b=await getFile(f);st.textContent='Ready, confirm the save.';
+  await dl.save({filename:f,data:b});
+  st.textContent='Saved. Thanks for taking a look!';
+ }catch(err){
+  const c=err&&err.code;
+  st.textContent=c==='declined'?'Download cancelled.':c==='rate_limited'?'One moment, then try again.':'Could not download here.';
+  if(c!=='declined'&&c!=='rate_limited')alt.style.display='block';
+ }finally{busy=false;btns.forEach(x=>x.disabled=false)}
+}
+document.querySelectorAll('.dl-go').forEach(b=>b.addEventListener('click',download));
+}
+</script>
+</body>
+</html>
