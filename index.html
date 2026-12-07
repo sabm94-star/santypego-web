@@ -200,6 +200,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wra
 
 /* work */
 .octo-pin{position:relative}
+.octo-wrap{position:relative}
+.octo-hint{position:absolute;left:0;right:0;top:100%;margin:6px 0 0;text-align:center;font:500 14px/1.2 Figtree,system-ui,sans-serif;letter-spacing:.02em;color:var(--ink);opacity:0;pointer-events:none;will-change:opacity,transform}
 .octo-pin .work-head{position:sticky;top:var(--pin-top,80px);background:var(--cream);box-shadow:0 0 0 12px var(--cream)}
 .work-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
 .work h2{font-size:clamp(50px,7.4vw,118px);font-family:Archivo,"Arial Narrow",sans-serif;font-weight:900;font-stretch:62%;font-variation-settings:"wdth" 62;text-transform:uppercase;letter-spacing:-.01em;line-height:.95}
@@ -497,7 +499,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
      <p class="orig">All Illustrations are original work.</p>
     </div>
    </div>
-   <video class="octo" id="octo" src="vid/octo-draw.mp4?v=2" poster="img/octo-draw-poster.webp?v=2" muted playsinline preload="auto" width="1010" height="662" aria-label="Timelapse of an octopus illustration being drawn: it holds a paint roller, a spray can and a paint tin"></video>
+   <div class="octo-wrap"><video class="octo" id="octo" src="vid/octo-draw.mp4?v=2" poster="img/octo-draw-poster.webp?v=2" muted playsinline preload="auto" width="1010" height="662" aria-label="Timelapse of an octopus illustration being drawn: it holds a paint roller, a spray can and a paint tin"></video><p class="octo-hint" id="octohint" aria-hidden="true">keep scrolling :)</p></div>
   </div>
   </div>
   <div class="vbar">
@@ -948,7 +950,7 @@ document.querySelectorAll('.dl-go').forEach(b=>b.addEventListener('click',downlo
 
 /* octopus: pinned while it draws, then scroll continues */
 (()=>{const v=document.getElementById('octo'),pin=document.getElementById('octopin');if(!v||!pin)return;
- const head=pin.querySelector('.work-head');
+ const head=pin.querySelector('.work-head'),hint=document.getElementById('octohint');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let dur=0,cur=0,tgt=0,raf=0,ready=false,top=0,hold=0;
  const layout=()=>{const vh=innerHeight,h=head.offsetHeight,nav=70;
@@ -959,6 +961,7 @@ document.querySelectorAll('.dl-go').forEach(b=>b.addEventListener('click',downlo
   const start=vh*.8,end=top-hold;return Math.min(1,Math.max(0,(start-r.top)/(start-end)))};
  const tick=()=>{cur+=(tgt-cur)*.12;if(Math.abs(tgt-cur)<.0005)cur=tgt;
   const t=cur*(dur-.04);if(Math.abs(v.currentTime-t)>1/60)v.currentTime=t;
+  if(hint){const a=Math.min(1,Math.max(0,(cur-.335)/.05)),b=Math.min(1,Math.max(0,(1-cur)/.07));hint.style.opacity=(reduce?0:Math.min(a,b)*.7).toFixed(3);hint.style.transform='translateY('+((1-a)*6).toFixed(1)+'px)'}
   raf=cur!==tgt?requestAnimationFrame(tick):0};
  const upd=()=>{if(!ready)return;tgt=reduce?1:prog();if(!raf)raf=requestAnimationFrame(tick)};
  const init=()=>{if(ready)return;dur=v.duration||6.7;ready=true;v.pause();cur=tgt=reduce?1:prog();v.currentTime=cur*(dur-.04)};
